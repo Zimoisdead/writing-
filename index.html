@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 1-3 Mastery | Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --success: #10b981;
+            --success-hover: #059669;
+            --success-light: #ecfdf5;
+            --danger: #f43f5e;
+            --danger-hover: #e11d48;
+            --danger-light: #fff1f2;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card: #1e293b;
+                --text: #f1f5f9;
+                --muted: #94a3b8;
+                --border: #334155;
+                --primary-light: #1e1b4b;
+                --success-light: #022c22;
+                --danger-light: #2d0a0f;
+                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+                --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+                --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+                --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            }
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo span {
+            font-size: 1.6rem;
+        }
+        nav {
+            display: flex;
+            gap: 0.25rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+        }
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+        nav button {
+            background: none;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 0.55rem 1rem;
+            border-radius: 99px;
+            transition: var(--transition);
+            letter-spacing: -0.2px;
+        }
+        nav button:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        nav button.active {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2.5rem 1.25rem 4rem;
+        }
+        .view {
+            display: none;
+            width: 100%;
+            max-width: 950px;
+            animation: fadeSlideIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .view.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card {
+            background: var(--card);
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+        }
+        .card h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.5px;
+        }
+        .card>p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.025rem;
+        }
+        .content-section {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        .content-section h2 {
+            margin-bottom: 0.6rem;
+            font-size: 1.55rem;
+            font-weight: 800;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            letter-spacing: -0.3px;
+        }
+        .content-section>p {
+            color: var(--muted);
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+        }
+        .input-row {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            min-width: 120px;
+        }
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+        }
+        .input-group input {
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1.05rem;
+            width: 130px;
+            outline: none;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            user-select: none;
+        }
+        .checkbox-label input {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            letter-spacing: -0.2px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+            flex: 1;
+            box-shadow: var(--shadow);
+        }
+        .btn-success:hover {
+            background: var(--success-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            flex: 1;
+            box-shadow: var(--shadow);
+        }
+        .btn-danger:hover {
+            background: var(--danger-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-ghost {
+            background: var(--bg);
+            color: var(--text);
+            width: 100%;
+            font-weight: 600;
+            border: 2px solid var(--border);
+        }
+        .btn-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 99px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 99px;
+        }
+        .flashcard-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .pinyin-big {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.02em;
+            color: var(--text);
+            line-height: 1.1;
+        }
+        .answer-block {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--border);
+            animation: fadeSlideIn 0.25s ease;
+        }
+        .hanzi-big {
+            font-family: 'Noto Serif SC', 'Inter', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', serif;
+            font-size: 5.5rem;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            line-height: 1.1;
+            font-weight: 900;
+        }
+        .meaning-text {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn-continue {
+            display: none;
+            width: 100%;
+            margin-top: 1.75rem;
+            background: var(--muted);
+            color: #fff;
+            font-weight: 700;
+            padding: 0.85rem;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .btn-continue:hover {
+            background: var(--text);
+        }
+        .complete-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 0.6s ease;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 0.925rem;
+        }
+        th,
+        td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            font-weight: 700;
+            color: var(--muted);
+            background: var(--bg);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.6px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background: var(--primary-light);
+        }
+        td.hanzi-cell {
+            font-family: 'Noto Serif SC', 'Inter', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(244, 63, 94, 0.12);
+            color: var(--danger);
+            padding: 0.3rem 0.7rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .badge-blue {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--primary);
+        }
+        .badge-green {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+        }
+        .highlight-row {
+            background: rgba(79, 70, 229, 0.03);
+        }
+        .subsection-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--text);
+            padding-left: 0.5rem;
+            border-left: 3px solid var(--success);
+        }
+        @media (max-width: 768px) {
+            .card,
+            .content-section {
+                padding: 2rem 1.25rem;
+                border-radius: var(--radius-sm);
+            }
+            .pinyin-big {
+                font-size: 2.8rem;
+            }
+            .hanzi-big {
+                font-size: 4rem;
+            }
+            .input-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .input-group input {
+                width: 100%;
+                min-width: 200px;
+            }
+            .action-row {
+                flex-direction: column;
+            }
+            header {
+                padding: 0.75rem 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            nav button {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.75rem;
+            }
+            .content-section h2 {
+                font-size: 1.25rem;
+            }
+            table {
+                font-size: 0.8rem;
+            }
+            th,
+            td {
+                padding: 0.7rem 0.8rem;
+            }
+            td.hanzi-cell {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><span>📚</span> HSK Mastery</div>
+        <nav>
+            <button class="active" onclick="switchTab('practice')">🎯 Practice</button>
+            <button onclick="switchTab('homographs')">🔀 Homographs</button>
+            <button onclick="switchTab('tricky')">⚠️ Tricky Pinyin</button>
+            <button onclick="switchTab('polysemes')">🧠 Semantic Traps</button>
+            <button onclick="switchTab('visual')">👁️ Visual Traps</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ═══════════ PRACTICE SETUP ═══════════ -->
+        <div id="view-setup" class="view active">
+            <div class="card">
+                <h1>Daily Practice Range</h1>
+                <p>Read the <strong>Pinyin</strong> aloud. Write the <strong>Chinese character</strong> on paper.<br>Then reveal and mark if you got it right.</p>
+                <div class="input-row">
+                    <div class="input-group"><label>Start Word (1–600)</label><input type="number" id="input-start" value="1" min="1" max="600"></div>
+                    <div class="input-group"><label>End Word</label><input type="number" id="input-end" value="50" min="1" max="600"></div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox" id="input-shuffle"> 🔀 Shuffle Words</label>
+                <button class="btn btn-primary" onclick="startPractice()">🚀 Begin Session</button>
+                <p id="setup-error" style="color:var(--danger);margin-top:1.2rem;display:none;font-weight:700;"></p>
+            </div>
+        </div>
+
+        <!-- ═══════════ FLASHCARD ═══════════ -->
+        <div id="view-flashcard" class="view">
+            <div class="card">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:0%"></div></div>
+                <div class="flashcard-meta"><span id="word-id">Word #1</span><span id="queue-status">Remaining: 50</span></div>
+                <div class="pinyin-big" id="pinyin-text">pinyin</div>
+                <div class="action-row" id="main-actions">
+                    <button class="btn btn-success" onclick="markCorrect()">✅ Knew It</button>
+                    <button class="btn btn-danger" onclick="markIncorrect()">❌ Didn't Know</button>
+                </div>
+                <div class="answer-block" id="answer-section">
+                    <div class="hanzi-big" id="hanzi-text">汉字</div>
+                    <div class="meaning-text" id="meaning-text">meaning</div>
+                </div>
+                <button class="btn-continue" id="btn-continue" onclick="nextWord()">Continue ➡️ (Returns to queue)</button>
+            </div>
+        </div>
+
+        <!-- ═══════════ COMPLETE ═══════════ -->
+        <div id="view-complete" class="view">
+            <div class="card">
+                <div class="complete-icon">🎉</div>
+                <h1>Session Complete!</h1>
+                <p>You have successfully practiced all words in this range.<br>Great job! Keep up the consistent practice.</p>
+                <button class="btn btn-primary" onclick="resetApp()" style="width:auto;padding:0.9rem 2.5rem;">🔄 Practice Another Range</button>
+            </div>
+        </div>
+
+        <!-- ═══════════ HOMOGRAPHS (多音字) ═══════════ -->
+        <div id="view-homographs" class="view">
+            <div class="content-section">
+                <h2>Master Homographs (多音字)</h2>
+                <p>The same character with <strong>different Pinyin and meanings</strong>. Examiners love testing these in reading and dictation sections.</p>
+                <div class="table-wrap"><table><thead><tr><th>Character</th><th>Pinyin 1 & Context</th><th>Pinyin 2 & Context</th></tr></thead><tbody>
+                    <tr><td class="hanzi-cell">得</td><td><strong>de</strong> — structural particle (觉得)</td><td><strong>děi</strong> — must / have to (我得去)</td></tr>
+                    <tr><td class="hanzi-cell">还</td><td><strong>hái</strong> — still / yet / also (还有)</td><td><strong>huán</strong> — to return (还书)</td></tr>
+                    <tr><td class="hanzi-cell">长</td><td><strong>cháng</strong> — long (很长)</td><td><strong>zhǎng</strong> — to grow / chief (校长)</td></tr>
+                    <tr><td class="hanzi-cell">觉</td><td><strong>jué</strong> — to feel (觉得)</td><td><strong>jiào</strong> — to sleep (睡觉)</td></tr>
+                    <tr><td class="hanzi-cell">行</td><td><strong>xíng</strong> — okay / walk (自行车)</td><td><strong>háng</strong> — line / profession (银行)</td></tr>
+                    <tr><td class="hanzi-cell">只</td><td><strong>zhǐ</strong> — only (只要)</td><td><strong>zhī</strong> — MW for animals (一只猫)</td></tr>
+                    <tr><td class="hanzi-cell">乐</td><td><strong>lè</strong> — happy (快乐)</td><td><strong>yuè</strong> — music (音乐)</td></tr>
+                    <tr><td class="hanzi-cell">发</td><td><strong>fā</strong> — to send / emit (发现)</td><td><strong>fà</strong> — hair (头发)</td></tr>
+                    <tr><td class="hanzi-cell">着</td><td><strong>zhe</strong> — continuous state (看着)</td><td><strong>zháo</strong> — to worry (着急)</td></tr>
+                    <tr><td class="hanzi-cell">教</td><td><strong>jiāo</strong> — to teach (教汉语)</td><td><strong>jiào</strong> — teaching (教室)</td></tr>
+                    <tr><td class="hanzi-cell">好</td><td><strong>hǎo</strong> — good (很好)</td><td><strong>hào</strong> — to be fond of (爱好)</td></tr>
+                    <tr><td class="hanzi-cell">为</td><td><strong>wèi</strong> — for (为了)</td><td><strong>wéi</strong> — to act as / think (认为)</td></tr>
+                    <tr><td class="hanzi-cell">相</td><td><strong>xiāng</strong> — mutual (相信)</td><td><strong>xiàng</strong> — appearance (照相机)</td></tr>
+                    <tr><td class="hanzi-cell">地</td><td><strong>dì</strong> — ground (地方)</td><td><strong>de</strong> — adverbial particle (高兴地)</td></tr>
+                    <tr><td class="hanzi-cell">空</td><td><strong>kōng</strong> — empty / air (空调)</td><td><strong>kòng</strong> — free time (有空)</td></tr>
+                    <tr><td class="hanzi-cell">假</td><td><strong>jià</strong> — holiday (请假)</td><td><strong>jiǎ</strong> — fake (假的)</td></tr>
+                    <tr><td class="hanzi-cell">便</td><td><strong>biàn</strong> — convenient (方便)</td><td><strong>pián</strong> — cheap (便宜)</td></tr>
+                    <tr><td class="hanzi-cell">种</td><td><strong>zhǒng</strong> — kind / type (这种)</td><td><strong>zhòng</strong> — to plant (种花)</td></tr>
+                    <tr><td class="hanzi-cell">了</td><td><strong>le</strong> — past particle (吃了)</td><td><strong>liǎo</strong> — finish / conclude (了解)</td></tr>
+                    <tr><td class="hanzi-cell">重</td><td><strong>zhòng</strong> — heavy (重要)</td><td><strong>chóng</strong> — repeat (重新)</td></tr>
+                    <tr><td class="hanzi-cell">都</td><td><strong>dōu</strong> — all / both</td><td><strong>dū</strong> — capital (首都)</td></tr>
+                    <tr><td class="hanzi-cell">少</td><td><strong>shǎo</strong> — few / little</td><td><strong>shào</strong> — young (少年)</td></tr>
+                    <tr><td class="hanzi-cell">干</td><td><strong>gān</strong> — dry (干净)</td><td><strong>gàn</strong> — to do (干活)</td></tr>
+                    <tr><td class="hanzi-cell">数</td><td><strong>shù</strong> — number (数学)</td><td><strong>shǔ</strong> — to count</td></tr>
+                    <tr><td class="hanzi-cell">会</td><td><strong>huì</strong> — can / meeting</td><td><strong>kuài</strong> — accounting (会计)</td></tr>
+                </tbody></table></div>
+            </div>
+        </div>
+
+        <!-- ═══════════ TRICKY PINYIN ═══════════ -->
+        <div id="view-tricky" class="view">
+            <div class="content-section">
+                <h2>1. Exact Homophones (同音同调)</h2>
+                <p>Characters sharing the <strong>exact same Pinyin AND Tone</strong>. A major dictation trap — you hear one sound but must choose the right character.</p>
+                <div class="table-wrap"><table><thead><tr><th>Sound</th><th>Characters Sharing This Pronunciation</th></tr></thead><tbody>
+                    <tr><td><strong>shì</strong></td><td class="hanzi-cell">是 · 事 · 室 · 试 · 市 · 视 · 世</td></tr>
+                    <tr><td><strong>zài</strong></td><td class="hanzi-cell">在 (at/in) · 再 (again)</td></tr>
+                    <tr><td><strong>de</strong></td><td class="hanzi-cell">的 (possessive) · 得 (degree) · 地 (adverb)</td></tr>
+                    <tr><td><strong>jī</strong></td><td class="hanzi-cell">机 · 鸡 · 几</td></tr>
+                    <tr><td><strong>jiàn</strong></td><td class="hanzi-cell">见 · 件 · 健</td></tr>
+                    <tr><td><strong>shí</strong></td><td class="hanzi-cell">十 · 时 · 识 · 实</td></tr>
+                    <tr><td><strong>yī</strong></td><td class="hanzi-cell">一 · 医 · 衣</td></tr>
+                    <tr><td><strong>yuán</strong></td><td class="hanzi-cell">元 · 园 · 员 · 原</td></tr>
+                    <tr><td><strong>zuò</strong></td><td class="hanzi-cell">做 · 坐 · 作</td></tr>
+                    <tr><td><strong>kè</strong></td><td class="hanzi-cell">课 · 刻 · 客</td></tr>
+                    <tr><td><strong>kě</strong></td><td class="hanzi-cell">可 (can) · 渴 (thirsty)</td></tr>
+                    <tr><td><strong>wéi</strong></td><td class="hanzi-cell">喂 · 为 · 位</td></tr>
+                    <tr><td><strong>nán</strong></td><td class="hanzi-cell">男 · 难 · 南</td></tr>
+                    <tr><td><strong>tā</strong></td><td class="hanzi-cell">他 · 她 · 它</td></tr>
+                    <tr><td><strong>shū</strong></td><td class="hanzi-cell">书 · 叔 · 舒</td></tr>
+                    <tr><td><strong>yì</strong></td><td class="hanzi-cell">意 · 易 · 议</td></tr>
+                    <tr><td><strong>zhōng</strong></td><td class="hanzi-cell">中 · 钟 · 终</td></tr>
+                    <tr><td><strong>yīn</strong></td><td class="hanzi-cell">因 · 音 · 阴</td></tr>
+                    <tr><td><strong>lǐ</strong></td><td class="hanzi-cell">里 · 理 · 礼 · 李</td></tr>
+                    <tr><td><strong>zhù</strong></td><td class="hanzi-cell">住 · 助 · 注 · 祝</td></tr>
+                    <tr><td><strong>bān</strong></td><td class="hanzi-cell">班 · 搬 · 般</td></tr>
+                    <tr><td><strong>xiāng</strong></td><td class="hanzi-cell">相 · 箱 · 香</td></tr>
+                    <tr><td><strong>xiàng</strong></td><td class="hanzi-cell">向 · 像 · 相</td></tr>
+                    <tr><td><strong>gōng</strong></td><td class="hanzi-cell">工 · 公</td></tr>
+                    <tr><td><strong>huà</strong></td><td class="hanzi-cell">画 · 话 · 化</td></tr>
+                    <tr><td><strong>yǐ</strong></td><td class="hanzi-cell">椅 · 已 · 以</td></tr>
+                    <tr><td><strong>jiào</strong></td><td class="hanzi-cell">叫 · 觉 · 较 · 教</td></tr>
+                    <tr><td><strong>bàn</strong></td><td class="hanzi-cell">半 · 办</td></tr>
+                    <tr><td><strong>cháng</strong></td><td class="hanzi-cell">长 · 常</td></tr>
+                    <tr><td><strong>chéng</strong></td><td class="hanzi-cell">成 · 城</td></tr>
+                    <tr><td><strong>dào</strong></td><td class="hanzi-cell">到 · 道</td></tr>
+                    <tr><td><strong>diǎn</strong></td><td class="hanzi-cell">点 (dot) · 典 (dictionary)</td></tr>
+                    <tr><td><strong>diàn</strong></td><td class="hanzi-cell">电 (electric) · 店 (shop)</td></tr>
+                    <tr><td><strong>dōng</strong></td><td class="hanzi-cell">东 · 冬</td></tr>
+                    <tr><td><strong>fù</strong></td><td class="hanzi-cell">复 · 附</td></tr>
+                    <tr><td><strong>gāo</strong></td><td class="hanzi-cell">高 · 糕</td></tr>
+                    <tr><td><strong>hái</strong></td><td class="hanzi-cell">孩 · 还</td></tr>
+                    <tr><td><strong>hé</strong></td><td class="hanzi-cell">和 · 河</td></tr>
+                    <tr><td><strong>jiāo</strong></td><td class="hanzi-cell">教 · 蕉</td></tr>
+                    <tr><td><strong>jiǎo</strong></td><td class="hanzi-cell">角 · 脚</td></tr>
+                    <tr><td><strong>jiē</strong></td><td class="hanzi-cell">接 · 街</td></tr>
+                    <tr><td><strong>jié</strong></td><td class="hanzi-cell">节 · 结</td></tr>
+                    <tr><td><strong>jiě</strong></td><td class="hanzi-cell">姐 · 解</td></tr>
+                    <tr><td><strong>jìn</strong></td><td class="hanzi-cell">进 · 近</td></tr>
+                    <tr><td><strong>jīn</strong></td><td class="hanzi-cell">今 · 斤</td></tr>
+                    <tr><td><strong>jīng</strong></td><td class="hanzi-cell">经 · 京</td></tr>
+                    <tr><td><strong>jiǔ</strong></td><td class="hanzi-cell">九 · 久 · 酒</td></tr>
+                    <tr><td><strong>jiù</strong></td><td class="hanzi-cell">就 · 旧</td></tr>
+                    <tr><td><strong>jiè</strong></td><td class="hanzi-cell">借 (borrow) · 介 (introduce)</td></tr>
+                    <tr><td><strong>kuài</strong></td><td class="hanzi-cell">快 · 块</td></tr>
+                    <tr><td><strong>míng</strong></td><td class="hanzi-cell">明 · 名</td></tr>
+                    <tr><td><strong>piào</strong></td><td class="hanzi-cell">票 (ticket) · 漂 (pretty)</td></tr>
+                    <tr><td><strong>qī</strong></td><td class="hanzi-cell">七 · 期 · 妻</td></tr>
+                    <tr><td><strong>qí</strong></td><td class="hanzi-cell">骑 · 其 · 奇</td></tr>
+                    <tr><td><strong>qì</strong></td><td class="hanzi-cell">气 · 汽</td></tr>
+                    <tr><td><strong>qián</strong></td><td class="hanzi-cell">钱 · 前</td></tr>
+                    <tr><td><strong>qiān</strong></td><td class="hanzi-cell">千 (thousand) · 铅 (pencil)</td></tr>
+                    <tr><td><strong>qīng</strong></td><td class="hanzi-cell">轻 · 清</td></tr>
+                    <tr><td><strong>qíng</strong></td><td class="hanzi-cell">晴 · 情</td></tr>
+                    <tr><td><strong>qù</strong></td><td class="hanzi-cell">去 (go) · 趣 (interest)</td></tr>
+                    <tr><td><strong>shēng</strong></td><td class="hanzi-cell">生 · 声</td></tr>
+                    <tr><td><strong>shù</strong></td><td class="hanzi-cell">树 · 数</td></tr>
+                    <tr><td><strong>tí</strong></td><td class="hanzi-cell">题 (question) · 提 (lift)</td></tr>
+                    <tr><td><strong>wǔ</strong></td><td class="hanzi-cell">五 (five) · 午 (noon)</td></tr>
+                    <tr><td><strong>wán</strong></td><td class="hanzi-cell">完 · 玩</td></tr>
+                    <tr><td><strong>wǎn</strong></td><td class="hanzi-cell">晚 · 碗</td></tr>
+                    <tr><td><strong>wén</strong></td><td class="hanzi-cell">文 · 闻</td></tr>
+                    <tr><td><strong>xī</strong></td><td class="hanzi-cell">西 · 希</td></tr>
+                    <tr><td><strong>xià</strong></td><td class="hanzi-cell">下 · 夏</td></tr>
+                    <tr><td><strong>xiān</strong></td><td class="hanzi-cell">先 · 鲜</td></tr>
+                    <tr><td><strong>xiǎng</strong></td><td class="hanzi-cell">想 · 响</td></tr>
+                    <tr><td><strong>xiào</strong></td><td class="hanzi-cell">笑 · 校</td></tr>
+                    <tr><td><strong>xīn</strong></td><td class="hanzi-cell">新 · 心</td></tr>
+                    <tr><td><strong>xìng</strong></td><td class="hanzi-cell">姓 · 兴</td></tr>
+                    <tr><td><strong>yáng</strong></td><td class="hanzi-cell">羊 · 阳</td></tr>
+                    <tr><td><strong>yào</strong></td><td class="hanzi-cell">要 · 药</td></tr>
+                    <tr><td><strong>yǒu</strong></td><td class="hanzi-cell">有 · 友</td></tr>
+                    <tr><td><strong>yóu</strong></td><td class="hanzi-cell">游 · 邮</td></tr>
+                    <tr><td><strong>yòu</strong></td><td class="hanzi-cell">右 · 又</td></tr>
+                    <tr><td><strong>yǔ</strong></td><td class="hanzi-cell">语 · 雨</td></tr>
+                    <tr><td><strong>yuàn</strong></td><td class="hanzi-cell">院 · 愿</td></tr>
+                    <tr><td><strong>yuè</strong></td><td class="hanzi-cell">月 · 越 · 乐</td></tr>
+                </tbody></table></div>
+            </div>
+            <div class="content-section">
+                <h2>2. Tone Traps (同音不同调)</h2>
+                <p>Words sharing the <strong>same letters but different tones</strong>. One tone shift changes the entire meaning.</p>
+                <div class="table-wrap"><table><thead><tr><th>Syllable</th><th>Crucial Tone Variations in HSK 1-3</th></tr></thead><tbody>
+                    <tr><td><strong>mai</strong></td><td class="hanzi-cell">买 <b>mǎi</b> (buy) ↔ 卖 <b>mài</b> (sell)</td></tr>
+                    <tr><td><strong>wen</strong></td><td class="hanzi-cell">文/闻 <b>wén</b> (culture/news) ↔ 问 <b>wèn</b> (ask)</td></tr>
+                    <tr><td><strong>shui</strong></td><td class="hanzi-cell">水 <b>shuǐ</b> (water) ↔ 睡 <b>shuì</b> (sleep)</td></tr>
+                    <tr><td><strong>chi</strong></td><td class="hanzi-cell">吃 <b>chī</b> (eat) ↔ 迟 <b>chí</b> (late)</td></tr>
+                    <tr><td><strong>na</strong></td><td class="hanzi-cell">拿 <b>ná</b> (take) ↔ 哪 <b>nǎ</b> (which) ↔ 那 <b>nà</b> (that)</td></tr>
+                    <tr><td><strong>bao</strong></td><td class="hanzi-cell">包 <b>bāo</b> (bag) ↔ 饱 <b>bǎo</b> (full) ↔ 报 <b>bào</b> (newspaper)</td></tr>
+                    <tr><td><strong>jie</strong></td><td class="hanzi-cell">接/街 <b>jiē</b> ↔ 节/结 <b>jié</b> ↔ 姐/解 <b>jiě</b> ↔ 借 <b>jiè</b></td></tr>
+                    <tr><td><strong>yan</strong></td><td class="hanzi-cell">颜 <b>yán</b> (color) ↔ 眼 <b>yǎn</b> (eye)</td></tr>
+                    <tr><td><strong>hua</strong></td><td class="hanzi-cell">花 <b>huā</b> (flower) ↔ 画/话/化 <b>huà</b></td></tr>
+                    <tr><td><strong>ting</strong></td><td class="hanzi-cell">听 <b>tīng</b> (listen) ↔ 停 <b>tíng</b> (stop)</td></tr>
+                    <tr><td><strong>bei</strong></td><td class="hanzi-cell">杯 <b>bēi</b> (cup) ↔ 北 <b>běi</b> (north) ↔ 被/备 <b>bèi</b></td></tr>
+                    <tr><td><strong>xing</strong></td><td class="hanzi-cell">星 <b>xīng</b> ↔ 行 <b>xíng</b> ↔ 姓/兴 <b>xìng</b></td></tr>
+                    <tr><td><strong>xue</strong></td><td class="hanzi-cell">学 <b>xué</b> (study) ↔ 雪 <b>xuě</b> (snow)</td></tr>
+                    <tr><td><strong>ke</strong></td><td class="hanzi-cell">可/渴 <b>kě</b> ↔ 课/刻/客 <b>kè</b></td></tr>
+                    <tr><td><strong>gan</strong></td><td class="hanzi-cell">干 <b>gān</b> (dry) ↔ 干 <b>gàn</b> (to do)</td></tr>
+                    <tr><td><strong>shao</strong></td><td class="hanzi-cell">少 <b>shǎo</b> (few) ↔ 少 <b>shào</b> (young)</td></tr>
+                </tbody></table></div>
+            </div>
+            <div class="content-section">
+                <h2>3. Initials & Finals Traps (声母韵母混淆)</h2>
+                <p>Classic consonant and vowel confusions that plague learners.</p>
+                <div class="table-wrap"><table><thead><tr><th>Focus</th><th>Pair 1</th><th>Pair 2</th></tr></thead><tbody>
+                    <tr><td><span class="badge">z vs zh</span></td><td><span class="hanzi-cell">早</span> <b>zǎo</b> ↔ <span class="hanzi-cell">找</span> <b>zhǎo</b></td><td><span class="hanzi-cell">字</span> <b>zì</b> ↔ <span class="hanzi-cell">只</span> <b>zhǐ/zhī</b></td></tr>
+                    <tr><td><span class="badge">c vs ch</span></td><td><span class="hanzi-cell">菜</span> <b>cài</b> ↔ <span class="hanzi-cell">茶</span> <b>chá</b></td><td><span class="hanzi-cell">错</span> <b>cuò</b> ↔ <span class="hanzi-cell">穿</span> <b>chuān</b></td></tr>
+                    <tr><td><span class="badge">s vs sh</span></td><td><span class="hanzi-cell">四</span> <b>sì</b> ↔ <span class="hanzi-cell">十</span> <b>shí</b></td><td><span class="hanzi-cell">伞</span> <b>sǎn</b> ↔ <span class="hanzi-cell">山</span> <b>shān</b></td></tr>
+                    <tr><td><span class="badge">in vs ing</span></td><td><span class="hanzi-cell">新</span> <b>xīn</b> ↔ <span class="hanzi-cell">星</span> <b>xīng</b></td><td><span class="hanzi-cell">进</span> <b>jìn</b> ↔ <span class="hanzi-cell">净</span> <b>jìng</b></td></tr>
+                    <tr><td><span class="badge">an vs ang</span></td><td><span class="hanzi-cell">看</span> <b>kàn</b> ↔ <span class="hanzi-cell">康</span> <b>kāng</b></td><td><span class="hanzi-cell">半</span> <b>bàn</b> ↔ <span class="hanzi-cell">帮</span> <b>bāng</b></td></tr>
+                    <tr><td><span class="badge">r vs l</span></td><td><span class="hanzi-cell">热</span> <b>rè</b> ↔ <span class="hanzi-cell">乐</span> <b>lè</b></td><td><span class="hanzi-cell">人</span> <b>rén</b> ↔ <span class="hanzi-cell">冷</span> <b>lěng</b></td></tr>
+                    <tr><td><span class="badge">en vs eng</span></td><td><span class="hanzi-cell">门</span> <b>mén</b> ↔ <span class="hanzi-cell">梦</span> <b>mèng</b></td><td><span class="hanzi-cell">人</span> <b>rén</b> ↔ <span class="hanzi-cell">仍</span> <b>réng</b></td></tr>
+                    <tr><td><span class="badge">j vs q</span></td><td><span class="hanzi-cell">几</span> <b>jǐ</b> ↔ <span class="hanzi-cell">起</span> <b>qǐ</b></td><td><span class="hanzi-cell">见</span> <b>jiàn</b> ↔ <span class="hanzi-cell">前</span> <b>qián</b></td></tr>
+                </tbody></table></div>
+            </div>
+        </div>
+
+        <!-- ═══════════ VISUAL TRAPS (形近字) - EXPANDED ═══════════ -->
+        <div id="view-visual" class="view">
+            <div class="content-section">
+                <h2>Visual Lookalikes · 形近字 (xíngjìnzì)</h2>
+                <p>Characters that look <strong>almost identical</strong> but have different Pinyin and meanings. The ultimate trap for the writing section — one stroke changes everything. Below is the <strong>complete HSK 1-3 形近字 collection</strong>.</p>
+
+                <!-- Category 1: One Stroke Differences -->
+                <h3 class="subsection-title" style="border-left-color:#f43f5e;">🔴 Category 1: One Stroke Differences (差一笔)</h3>
+                <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem;">These pairs differ by just one stroke, dot, or line length. The most dangerous trap in dictation.</p>
+                <div class="table-wrap"><table><thead><tr><th>Trap Type</th><th>Character 1</th><th>Character 2</th></tr></thead><tbody>
+                    <tr><td><span class="badge">Open vs Half-Closed</span></td><td><span class="hanzi-cell">己</span> <b>jǐ</b> — self (自己)</td><td><span class="hanzi-cell">已</span> <b>yǐ</b> — already (已经)</td></tr>
+                    <tr><td><span class="badge">Missing Top Stroke</span></td><td><span class="hanzi-cell">买</span> <b>mǎi</b> — to buy</td><td><span class="hanzi-cell">卖</span> <b>mài</b> — to sell</td></tr>
+                    <tr><td><span class="badge">One Slant Stroke</span></td><td><span class="hanzi-cell">千</span> <b>qiān</b> — thousand</td><td><span class="hanzi-cell">干</span> <b>gān</b> — dry / to do</td></tr>
+                    <tr><td><span class="badge">Joined vs Spread</span></td><td><span class="hanzi-cell">人</span> <b>rén</b> — person</td><td><span class="hanzi-cell">八</span> <b>bā</b> — eight</td></tr>
+                    <tr><td><span class="badge">One Stroke</span></td><td><span class="hanzi-cell">儿</span> <b>ér</b> — child</td><td><span class="hanzi-cell">几</span> <b>jǐ</b> — several</td></tr>
+                    <tr><td><span class="badge">One Stroke</span></td><td><span class="hanzi-cell">九</span> <b>jiǔ</b> — nine</td><td><span class="hanzi-cell">几</span> <b>jǐ</b> — several</td></tr>
+                    <tr><td><span class="badge">Extra Horizontal</span></td><td><span class="hanzi-cell">了</span> <b>le</b> — particle</td><td><span class="hanzi-cell">子</span> <b>zǐ</b> — child</td></tr>
+                    <tr><td><span class="badge">Roof Added</span></td><td><span class="hanzi-cell">子</span> <b>zǐ</b> — child</td><td><span class="hanzi-cell">字</span> <b>zì</b> — character</td></tr>
+                    <tr><td><span class="badge">Extra Line Inside</span></td><td><span class="hanzi-cell">白</span> <b>bái</b> — white</td><td><span class="hanzi-cell">百</span> <b>bǎi</b> — hundred</td></tr>
+                    <tr><td><span class="badge">Dot + Eye Shape</span></td><td><span class="hanzi-cell">白</span> <b>bái</b> — white</td><td><span class="hanzi-cell">自</span> <b>zì</b> — self</td></tr>
+                    <tr><td><span class="badge">Similar Shape</span></td><td><span class="hanzi-cell">百</span> <b>bǎi</b> — hundred</td><td><span class="hanzi-cell">自</span> <b>zì</b> — self</td></tr>
+                    <tr><td><span class="badge">Extra Dot</span></td><td><span class="hanzi-cell">大</span> <b>dà</b> — big</td><td><span class="hanzi-cell">太</span> <b>tài</b> — too / very</td></tr>
+                    <tr><td><span class="badge">Stroke Extension</span></td><td><span class="hanzi-cell">天</span> <b>tiān</b> — sky</td><td><span class="hanzi-cell">夫</span> <b>fū</b> — husband</td></tr>
+                    <tr><td><span class="badge">Vertical Through</span></td><td><span class="hanzi-cell">牛</span> <b>niú</b> — cow</td><td><span class="hanzi-cell">午</span> <b>wǔ</b> — noon</td></tr>
+                    <tr><td><span class="badge">Dot Direction</span></td><td><span class="hanzi-cell">半</span> <b>bàn</b> — half</td><td><span class="hanzi-cell">羊</span> <b>yáng</b> — goat</td></tr>
+                    <tr><td><span class="badge">Extra Horizontal</span></td><td><span class="hanzi-cell">米</span> <b>mǐ</b> — rice</td><td><span class="hanzi-cell">来</span> <b>lái</b> — to come</td></tr>
+                    <tr><td><span class="badge">Dot Missing</span></td><td><span class="hanzi-cell">万</span> <b>wàn</b> — ten thousand</td><td><span class="hanzi-cell">方</span> <b>fāng</b> — square</td></tr>
+                    <tr><td><span class="badge">Jade Radical</span></td><td><span class="hanzi-cell">完</span> <b>wán</b> — to finish</td><td><span class="hanzi-cell">玩</span> <b>wán</b> — to play</td></tr>
+                    <tr><td><span class="badge">Radical Swap</span></td><td><span class="hanzi-cell">快</span> <b>kuài</b> — fast</td><td><span class="hanzi-cell">块</span> <b>kuài</b> — piece</td></tr>
+                </tbody></table></div>
+
+                <!-- Category 2: Same Phonetic, Different Radical -->
+                <h3 class="subsection-title" style="border-left-color:#4f46e5;">🟠 Category 2: Same Phonetic Component, Different Radical</h3>
+                <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem;">These characters share the same sound-carrying component (phonetic) but have different meaning-carrying radicals. They look very similar but mean completely different things.</p>
+                <div class="table-wrap"><table><thead><tr><th>Phonetic Base</th><th>Characters & Differences</th></tr></thead><tbody>
+                    <tr><td><strong>青 (qīng)</strong></td><td class="hanzi-cell">请 (讠speak) · 清 (氵water) · 晴 (日sun) · 睛 (目eye) · 情 (忄heart)</td></tr>
+                    <tr><td><strong>也 (yě)</strong></td><td class="hanzi-cell">他 (亻person) · 她 (女female) · 地 (土earth)</td></tr>
+                    <tr><td><strong>马 (mǎ)</strong></td><td class="hanzi-cell">吗 (口mouth) · 妈 (女female) · 马 (horse)</td></tr>
+                    <tr><td><strong>巴 (bā)</strong></td><td class="hanzi-cell">吧 (口mouth) · 把 (扌hand)</td></tr>
+                    <tr><td><strong>主 (zhǔ)</strong></td><td class="hanzi-cell">住 (亻person) · 注 (氵water)</td></tr>
+                    <tr><td><strong>昔 (xī)</strong></td><td class="hanzi-cell">借 (亻person) · 错 (钅metal)</td></tr>
+                    <tr><td><strong>元 (yuán)</strong></td><td class="hanzi-cell">园 (囗enclosure) · 圆 (囗enclosure+员) · 远 (辶walk)</td></tr>
+                    <tr><td><strong>乍 (zhà)</strong></td><td class="hanzi-cell">昨 (日sun) · 作 (亻person)</td></tr>
+                    <tr><td><strong>斤 (jīn)</strong></td><td class="hanzi-cell">听 (口mouth) · 所 (户door) · 近 (辶walk)</td></tr>
+                    <tr><td><strong>先 (xiān)</strong></td><td class="hanzi-cell">洗 (氵water) · 选 (辶walk)</td></tr>
+                </tbody></table></div>
+
+                <!-- Category 3: Structural Similarity -->
+                <h3 class="subsection-title" style="border-left-color:#10b981;">🟡 Category 3: Structural Similarity (结构相似)</h3>
+                <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem;">Characters that share overall structure or have mirror-image relationships.</p>
+                <div class="table-wrap"><table><thead><tr><th>Trap Type</th><th>Character 1</th><th>Character 2</th></tr></thead><tbody>
+                    <tr><td><span class="badge">Hand vs No Hand</span></td><td><span class="hanzi-cell">找</span> <b>zhǎo</b> — to look for</td><td><span class="hanzi-cell">我</span> <b>wǒ</b> — I / me</td></tr>
+                    <tr><td><span class="badge">Inside the Door</span></td><td><span class="hanzi-cell">问</span> <b>wèn</b> — to ask (口 inside)</td><td><span class="hanzi-cell">间</span> <b>jiān</b> — room (日 inside)</td></tr>
+                    <tr><td><span class="badge">Inside the Door 2</span></td><td><span class="hanzi-cell">问</span> <b>wèn</b> — ask</td><td><span class="hanzi-cell">闻</span> <b>wén</b> — to hear (耳 inside)</td></tr>
+                    <tr><td><span class="badge">Mouth vs Water</span></td><td><span class="hanzi-cell">喝</span> <b>hē</b> — to drink</td><td><span class="hanzi-cell">渴</span> <b>kě</b> — thirsty</td></tr>
+                    <tr><td><span class="badge">Tree vs Root</span></td><td><span class="hanzi-cell">休</span> <b>xiū</b> — rest (休息) [亻+木]</td><td><span class="hanzi-cell">体</span> <b>tǐ</b> — body (身体) [亻+本]</td></tr>
+                    <tr><td><span class="badge">Walk Radical</span></td><td><span class="hanzi-cell">进</span> <b>jìn</b> — enter [辶+井]</td><td><span class="hanzi-cell">近</span> <b>jìn</b> — near [辶+斤]</td></tr>
+                    <tr><td><span class="badge">Walk Radical 2</span></td><td><span class="hanzi-cell">远</span> <b>yuǎn</b> — far [辶+元]</td><td><span class="hanzi-cell">运</span> <b>yùn</b> — transport [辶+云]</td></tr>
+                    <tr><td><span class="badge">Mirror Image</span></td><td><span class="hanzi-cell">左</span> <b>zuǒ</b> — left [𠂇+工]</td><td><span class="hanzi-cell">右</span> <b>yòu</b> — right [𠂇+口]</td></tr>
+                    <tr><td><span class="badge">Bamboo Top</span></td><td><span class="hanzi-cell">第</span> <b>dì</b> — ordinal prefix</td><td><span class="hanzi-cell">弟</span> <b>dì</b> — younger brother</td></tr>
+                    <tr><td><span class="badge">Mouth Added</span></td><td><span class="hanzi-cell">那</span> <b>nà</b> — that</td><td><span class="hanzi-cell">哪</span> <b>nǎ</b> — which</td></tr>
+                    <tr><td><span class="badge">Animal Shape</span></td><td><span class="hanzi-cell">马</span> <b>mǎ</b> — horse</td><td><span class="hanzi-cell">鸟</span> <b>niǎo</b> — bird</td></tr>
+                    <tr><td><span class="badge">Similar Right Side</span></td><td><span class="hanzi-cell">做</span> <b>zuò</b> — to do [亻+古+攵]</td><td><span class="hanzi-cell">作</span> <b>zuò</b> — to make [亻+乍]</td></tr>
+                    <tr><td><span class="badge">Sun + Moon</span></td><td><span class="hanzi-cell">明</span> <b>míng</b> — bright [日+月]</td><td><span class="hanzi-cell">朋</span> <b>péng</b> — friend [月+月]</td></tr>
+                    <tr><td><span class="badge">Grain + X</span></td><td><span class="hanzi-cell">和</span> <b>hé</b> — and [禾+口]</td><td><span class="hanzi-cell">种</span> <b>zhǒng</b> — kind [禾+中]</td></tr>
+                    <tr><td><span class="badge">Gate + Person</span></td><td><span class="hanzi-cell">门</span> <b>mén</b> — door</td><td><span class="hanzi-cell">们</span> <b>men</b> — plural suffix</td></tr>
+                    <tr><td><span class="badge">Knife vs Strength</span></td><td><span class="hanzi-cell">刀</span> <b>dāo</b> — knife</td><td><span class="hanzi-cell">力</span> <b>lì</b> — strength</td></tr>
+                    <tr><td><span class="badge">Enter vs Person</span></td><td><span class="hanzi-cell">入</span> <b>rù</b> — to enter</td><td><span class="hanzi-cell">人</span> <b>rén</b> — person</td></tr>
+                    <tr><td><span class="badge">Hand vs Hair</span></td><td><span class="hanzi-cell">手</span> <b>shǒu</b> — hand</td><td><span class="hanzi-cell">毛</span> <b>máo</b> — hair/fur</td></tr>
+                </tbody></table></div>
+
+                <!-- Category 4: Internal Word Pairs -->
+                <h3 class="subsection-title" style="border-left-color:#f59e0b;">🟢 Category 4: Compound Word Internal Lookalikes</h3>
+                <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem;">These are words where <strong>one character in the compound</strong> has a lookalike that appears in another HSK word. Students often write the wrong character.</p>
+                <div class="table-wrap"><table><thead><tr><th>HSK Word</th><th>Contains</th><th>Lookalike In</th></tr></thead><tbody>
+                    <tr><td><span class="hanzi-cell">休息</span> xiūxi (rest)</td><td class="hanzi-cell">休</td><td><span class="hanzi-cell">体</span> in <b>身体</b> (body)</td></tr>
+                    <tr><td><span class="hanzi-cell">眼睛</span> yǎnjing (eye)</td><td class="hanzi-cell">睛</td><td><span class="hanzi-cell">晴</span> in <b>晴天</b> (sunny)</td></tr>
+                    <tr><td><span class="hanzi-cell">干净</span> gānjìng (clean)</td><td class="hanzi-cell">干</td><td><span class="hanzi-cell">千</span> in <b>一千</b> (thousand)</td></tr>
+                    <tr><td><span class="hanzi-cell">已经</span> yǐjīng (already)</td><td class="hanzi-cell">已</td><td><span class="hanzi-cell">己</span> in <b>自己</b> (self)</td></tr>
+                    <tr><td><span class="hanzi-cell">时候</span> shíhou (time)</td><td class="hanzi-cell">候</td><td><span class="hanzi-cell">侯</span> (marquis — often miswritten)</td></tr>
+                    <tr><td><span class="hanzi-cell">名字</span> míngzi (name)</td><td class="hanzi-cell">字</td><td><span class="hanzi-cell">子</span> in <b>儿子</b> (son)</td></tr>
+                    <tr><td><span class="hanzi-cell">地方</span> dìfang (place)</td><td class="hanzi-cell">地</td><td><span class="hanzi-cell">他/她</span> (he/she)</td></tr>
+                    <tr><td><span class="hanzi-cell">快乐</span> kuàilè (happy)</td><td class="hanzi-cell">快</td><td><span class="hanzi-cell">块</span> in <b>一块</b> (one piece)</td></tr>
+                </tbody></table></div>
+            </div>
+        </div>
+
+        <!-- ═══════════ SEMANTIC TRAPS (一词多义) ═══════════ -->
+        <div id="view-polysemes" class="view">
+            <div class="content-section">
+                <h2>Semantic Traps (一词多义)</h2>
+                <p>Same <strong>character and Pinyin</strong>, but wildly different translations based on context. These trip up even advanced learners.</p>
+                <div class="table-wrap"><table><thead><tr><th>Character</th><th>Primary Meaning</th><th>Secondary / Hidden Meanings</th></tr></thead><tbody>
+                    <tr><td class="hanzi-cell">做</td><td><strong>zuò</strong> — to do (做事)</td><td>to cook / make (做饭)</td></tr>
+                    <tr><td class="hanzi-cell">开</td><td><strong>kāi</strong> — to open / start (开门)</td><td>drive (开车) · meeting (开会) · boil (开水) · prescribe (开药)</td></tr>
+                    <tr><td class="hanzi-cell">打</td><td><strong>dǎ</strong> — to beat / hit</td><td>play sports (打篮球) · to call (打电话)</td></tr>
+                    <tr><td class="hanzi-cell">上</td><td><strong>shàng</strong> — above / up (上面)</td><td>to start (上班 / 上课) · board a vehicle (上车)</td></tr>
+                    <tr><td class="hanzi-cell">下</td><td><strong>xià</strong> — below / down (下面)</td><td>to finish (下班 / 下课) · to rain/fall (下雨)</td></tr>
+                    <tr><td class="hanzi-cell">要</td><td><strong>yào</strong> — to want (我要这个)</td><td>must / will happen (要下雨了)</td></tr>
+                    <tr><td class="hanzi-cell">请</td><td><strong>qǐng</strong> — please (请进)</td><td>to invite / treat someone (请客)</td></tr>
+                    <tr><td class="hanzi-cell">给</td><td><strong>gěi</strong> — to give (给他)</td><td>to / for [preposition] (给我打电话)</td></tr>
+                    <tr><td class="hanzi-cell">在</td><td><strong>zài</strong> — in / on / at (在家)</td><td>shows continuous tense (正在吃饭)</td></tr>
+                    <tr><td class="hanzi-cell">对</td><td><strong>duì</strong> — right / correct</td><td>to / towards (对我很好)</td></tr>
+                    <tr><td class="hanzi-cell">会</td><td><strong>huì</strong> — can / able to (会游泳)</td><td>will happen (会下雨) · meeting (会议)</td></tr>
+                    <tr><td class="hanzi-cell">可以</td><td><strong>kěyǐ</strong> — can / permission</td><td>okay / not bad (还可以)</td></tr>
+                    <tr><td class="hanzi-cell">身体</td><td><strong>shēntǐ</strong> — body</td><td>health (身体好)</td></tr>
+                    <tr><td class="hanzi-cell">太阳</td><td><strong>tàiyáng</strong> — sun</td><td>sunlight (出太阳)</td></tr>
+                    <tr><td class="hanzi-cell">问题</td><td><strong>wèntí</strong> — problem</td><td>question (一个问题)</td></tr>
+                    <tr><td class="hanzi-cell">想</td><td><strong>xiǎng</strong> — to want / think</td><td>to miss someone/somewhere (想家)</td></tr>
+                    <tr><td class="hanzi-cell">住</td><td><strong>zhù</strong> — to live (住在中国)</td><td>to stay (住在宾馆)</td></tr>
+                    <tr><td class="hanzi-cell">天</td><td><strong>tiān</strong> — day (今天)</td><td>sky (天上)</td></tr>
+                    <tr><td class="hanzi-cell">日</td><td><strong>rì</strong> — sun</td><td>date / day of month (几号/几日)</td></tr>
+                    <tr><td class="hanzi-cell">月</td><td><strong>yuè</strong> — moon (月亮)</td><td>month (一月)</td></tr>
+                    <tr><td class="hanzi-cell">花</td><td><strong>huā</strong> — flower [noun]</td><td>to spend time/money [verb] (花钱)</td></tr>
+                    <tr><td class="hanzi-cell">关</td><td><strong>guān</strong> — to close (关门)</td><td>to concern (关于) · relationship (关系)</td></tr>
+                    <tr><td class="hanzi-cell">放</td><td><strong>fàng</strong> — to put / place</td><td>to rest assured (放心) · to set free</td></tr>
+                    <tr><td class="hanzi-cell">过</td><td><strong>guò</strong> — to cross / pass</td><td>experienced action marker (吃过) · in the past (过去)</td></tr>
+                </tbody></table></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // ═══════════════════════════════════════
+        // COMPLETE HSK 1-3 VOCABULARY (600 words)
+        // ═══════════════════════════════════════
+        const hskVocabulary = [
+            { id: 1, hanzi: "爱", pinyin: "ài", meaning: "to love" }, { id: 2, hanzi: "八", pinyin: "bā", meaning: "eight" }, { id: 3, hanzi: "爸爸", pinyin: "bàba", meaning: "dad" }, { id: 4, hanzi: "杯子", pinyin: "bēizi", meaning: "cup / glass" }, { id: 5, hanzi: "北京", pinyin: "Běijīng", meaning: "Beijing" }, { id: 6, hanzi: "本", pinyin: "běn", meaning: "MW for books" }, { id: 7, hanzi: "不客气", pinyin: "bú kèqi", meaning: "you're welcome" }, { id: 8, hanzi: "不", pinyin: "bù", meaning: "not / no" }, { id: 9, hanzi: "菜", pinyin: "cài", meaning: "vegetable / dish" }, { id: 10, hanzi: "茶", pinyin: "chá", meaning: "tea" }, { id: 11, hanzi: "吃", pinyin: "chī", meaning: "to eat" }, { id: 12, hanzi: "出租车", pinyin: "chūzūchē", meaning: "taxi" }, { id: 13, hanzi: "打电话", pinyin: "dǎ diànhuà", meaning: "to make a phone call" }, { id: 14, hanzi: "大", pinyin: "dà", meaning: "big / large" }, { id: 15, hanzi: "的", pinyin: "de", meaning: "possessive particle" }, { id: 16, hanzi: "点", pinyin: "diǎn", meaning: "o'clock / dot" }, { id: 17, hanzi: "电脑", pinyin: "diànnǎo", meaning: "computer" }, { id: 18, hanzi: "电视", pinyin: "diànshì", meaning: "television" }, { id: 19, hanzi: "电影", pinyin: "diànyǐng", meaning: "movie" }, { id: 20, hanzi: "东西", pinyin: "dōngxi", meaning: "thing / stuff" },
+            { id: 21, hanzi: "都", pinyin: "dōu", meaning: "all / both" }, { id: 22, hanzi: "读", pinyin: "dú", meaning: "to read" }, { id: 23, hanzi: "对不起", pinyin: "duìbuqǐ", meaning: "sorry" }, { id: 24, hanzi: "多", pinyin: "duō", meaning: "many / much" }, { id: 25, hanzi: "多少", pinyin: "duōshao", meaning: "how much / how many" }, { id: 26, hanzi: "儿子", pinyin: "érzi", meaning: "son" }, { id: 27, hanzi: "二", pinyin: "èr", meaning: "two" }, { id: 28, hanzi: "饭馆", pinyin: "fànguǎn", meaning: "restaurant" }, { id: 29, hanzi: "飞机", pinyin: "fēijī", meaning: "airplane" }, { id: 30, hanzi: "分钟", pinyin: "fēnzhōng", meaning: "minute" }, { id: 31, hanzi: "高兴", pinyin: "gāoxìng", meaning: "happy / glad" }, { id: 32, hanzi: "个", pinyin: "gè", meaning: "general MW" }, { id: 33, hanzi: "工作", pinyin: "gōngzuò", meaning: "job / to work" }, { id: 34, hanzi: "汉语", pinyin: "Hànyǔ", meaning: "Chinese language" }, { id: 35, hanzi: "好", pinyin: "hǎo", meaning: "good / well" }, { id: 36, hanzi: "号", pinyin: "hào", meaning: "date / number" }, { id: 37, hanzi: "喝", pinyin: "hē", meaning: "to drink" }, { id: 38, hanzi: "和", pinyin: "hé", meaning: "and / with" }, { id: 39, hanzi: "很", pinyin: "hěn", meaning: "very" }, { id: 40, hanzi: "后面", pinyin: "hòumian", meaning: "behind / back" },
+            { id: 41, hanzi: "回", pinyin: "huí", meaning: "to return / go back" }, { id: 42, hanzi: "会", pinyin: "huì", meaning: "can / know how to" }, { id: 43, hanzi: "几", pinyin: "jǐ", meaning: "how many / several" }, { id: 44, hanzi: "家", pinyin: "jiā", meaning: "family / home" }, { id: 45, hanzi: "叫", pinyin: "jiào", meaning: "to be called" }, { id: 46, hanzi: "今天", pinyin: "jīntiān", meaning: "today" }, { id: 47, hanzi: "九", pinyin: "jiǔ", meaning: "nine" }, { id: 48, hanzi: "开", pinyin: "kāi", meaning: "to open / drive" }, { id: 49, hanzi: "看", pinyin: "kàn", meaning: "to look / read / watch" }, { id: 50, hanzi: "看见", pinyin: "kànjiàn", meaning: "to see" }, { id: 51, hanzi: "块", pinyin: "kuài", meaning: "piece / Yuan (money)" }, { id: 52, hanzi: "来", pinyin: "lái", meaning: "to come" }, { id: 53, hanzi: "老师", pinyin: "lǎoshī", meaning: "teacher" }, { id: 54, hanzi: "了", pinyin: "le", meaning: "completed action marker" }, { id: 55, hanzi: "冷", pinyin: "lěng", meaning: "cold" }, { id: 56, hanzi: "里", pinyin: "lǐ", meaning: "inside" }, { id: 57, hanzi: "零", pinyin: "líng", meaning: "zero" }, { id: 58, hanzi: "六", pinyin: "liù", meaning: "six" }, { id: 59, hanzi: "妈妈", pinyin: "māma", meaning: "mom" }, { id: 60, hanzi: "吗", pinyin: "ma", meaning: "question particle" },
+            { id: 61, hanzi: "买", pinyin: "mǎi", meaning: "to buy" }, { id: 62, hanzi: "猫", pinyin: "māo", meaning: "cat" }, { id: 63, hanzi: "没", pinyin: "méi", meaning: "not have / no" }, { id: 64, hanzi: "没关系", pinyin: "méi guānxi", meaning: "it doesn't matter" }, { id: 65, hanzi: "米饭", pinyin: "mǐfàn", meaning: "cooked rice" }, { id: 66, hanzi: "明天", pinyin: "míngtiān", meaning: "tomorrow" }, { id: 67, hanzi: "名字", pinyin: "míngzi", meaning: "name" }, { id: 68, hanzi: "哪", pinyin: "nǎ", meaning: "which" }, { id: 69, hanzi: "哪儿", pinyin: "nǎr", meaning: "where" }, { id: 70, hanzi: "那", pinyin: "nà", meaning: "that" }, { id: 71, hanzi: "那儿", pinyin: "nàr", meaning: "there" }, { id: 72, hanzi: "呢", pinyin: "ne", meaning: "question particle" }, { id: 73, hanzi: "能", pinyin: "néng", meaning: "can / to be able to" }, { id: 74, hanzi: "你", pinyin: "nǐ", meaning: "you" }, { id: 75, hanzi: "年", pinyin: "nián", meaning: "year" }, { id: 76, hanzi: "女儿", pinyin: "nǚ'ér", meaning: "daughter" }, { id: 77, hanzi: "朋友", pinyin: "péngyou", meaning: "friend" }, { id: 78, hanzi: "漂亮", pinyin: "piàoliang", meaning: "pretty / beautiful" }, { id: 79, hanzi: "苹果", pinyin: "píngguǒ", meaning: "apple" }, { id: 80, hanzi: "七", pinyin: "qī", meaning: "seven" },
+            { id: 81, hanzi: "钱", pinyin: "qián", meaning: "money" }, { id: 82, hanzi: "前面", pinyin: "qiánmian", meaning: "front" }, { id: 83, hanzi: "请", pinyin: "qǐng", meaning: "please / to invite" }, { id: 84, hanzi: "去", pinyin: "qù", meaning: "to go" }, { id: 85, hanzi: "热", pinyin: "rè", meaning: "hot" }, { id: 86, hanzi: "人", pinyin: "rén", meaning: "person / people" }, { id: 87, hanzi: "认识", pinyin: "rènshi", meaning: "to know (people)" }, { id: 88, hanzi: "三", pinyin: "sān", meaning: "three" }, { id: 89, hanzi: "商店", pinyin: "shāngdiàn", meaning: "shop / store" }, { id: 90, hanzi: "上", pinyin: "shàng", meaning: "above / up" }, { id: 91, hanzi: "上午", pinyin: "shàngwǔ", meaning: "morning" }, { id: 92, hanzi: "少", pinyin: "shǎo", meaning: "few / little" }, { id: 93, hanzi: "谁", pinyin: "shéi", meaning: "who" }, { id: 94, hanzi: "什么", pinyin: "shénme", meaning: "what" }, { id: 95, hanzi: "十", pinyin: "shí", meaning: "ten" }, { id: 96, hanzi: "时候", pinyin: "shíhou", meaning: "time / moment" }, { id: 97, hanzi: "是", pinyin: "shì", meaning: "is / to be" }, { id: 98, hanzi: "书", pinyin: "shū", meaning: "book" }, { id: 99, hanzi: "水", pinyin: "shuǐ", meaning: "water" }, { id: 100, hanzi: "水果", pinyin: "shuǐguǒ", meaning: "fruit" },
+            { id: 101, hanzi: "睡觉", pinyin: "shuìjiào", meaning: "to sleep" }, { id: 102, hanzi: "说话", pinyin: "shuōhuà", meaning: "to speak / talk" }, { id: 103, hanzi: "四", pinyin: "sì", meaning: "four" }, { id: 104, hanzi: "岁", pinyin: "suì", meaning: "years old" }, { id: 105, hanzi: "他", pinyin: "tā", meaning: "he / him" }, { id: 106, hanzi: "她", pinyin: "tā", meaning: "she / her" }, { id: 107, hanzi: "太", pinyin: "tài", meaning: "too / very" }, { id: 108, hanzi: "天气", pinyin: "tiānqì", meaning: "weather" }, { id: 109, hanzi: "听", pinyin: "tīng", meaning: "to listen" }, { id: 110, hanzi: "同学", pinyin: "tóngxué", meaning: "classmate" }, { id: 111, hanzi: "喂", pinyin: "wèi", meaning: "hello (on phone)" }, { id: 112, hanzi: "我", pinyin: "wǒ", meaning: "I / me" }, { id: 113, hanzi: "我们", pinyin: "wǒmen", meaning: "we / us" }, { id: 114, hanzi: "五", pinyin: "wǔ", meaning: "five" }, { id: 115, hanzi: "喜欢", pinyin: "xǐhuan", meaning: "to like" }, { id: 116, hanzi: "下", pinyin: "xià", meaning: "down / below" }, { id: 117, hanzi: "下午", pinyin: "xiàwǔ", meaning: "afternoon" }, { id: 118, hanzi: "下雨", pinyin: "xiàyǔ", meaning: "to rain" }, { id: 119, hanzi: "先生", pinyin: "xiānsheng", meaning: "Mr. / sir" }, { id: 120, hanzi: "现在", pinyin: "xiànzài", meaning: "now" },
+            { id: 121, hanzi: "想", pinyin: "xiǎng", meaning: "to think / to want" }, { id: 122, hanzi: "小", pinyin: "xiǎo", meaning: "small" }, { id: 123, hanzi: "小姐", pinyin: "xiǎojiě", meaning: "Miss" }, { id: 124, hanzi: "些", pinyin: "xiē", meaning: "some / a few" }, { id: 125, hanzi: "写", pinyin: "xiě", meaning: "to write" }, { id: 126, hanzi: "谢谢", pinyin: "xièxie", meaning: "thank you" }, { id: 127, hanzi: "星期", pinyin: "xīngqī", meaning: "week" }, { id: 128, hanzi: "学生", pinyin: "xuésheng", meaning: "student" }, { id: 129, hanzi: "学习", pinyin: "xuéxí", meaning: "to study / learn" }, { id: 130, hanzi: "学校", pinyin: "xuéxiào", meaning: "school" }, { id: 131, hanzi: "一", pinyin: "yī", meaning: "one" }, { id: 132, hanzi: "衣服", pinyin: "yīfu", meaning: "clothes" }, { id: 133, hanzi: "医生", pinyin: "yīshēng", meaning: "doctor" }, { id: 134, hanzi: "医院", pinyin: "yīyuàn", meaning: "hospital" }, { id: 135, hanzi: "椅子", pinyin: "yǐzi", meaning: "chair" }, { id: 136, hanzi: "一点儿", pinyin: "yìdiǎnr", meaning: "a little bit" }, { id: 137, hanzi: "有", pinyin: "yǒu", meaning: "to have / there is" }, { id: 138, hanzi: "月", pinyin: "yuè", meaning: "month / moon" }, { id: 139, hanzi: "在", pinyin: "zài", meaning: "at / in / on" }, { id: 140, hanzi: "再见", pinyin: "zàijiàn", meaning: "goodbye" },
+            { id: 141, hanzi: "怎么", pinyin: "zěnme", meaning: "how" }, { id: 142, hanzi: "怎么样", pinyin: "zěnmeyàng", meaning: "how about" }, { id: 143, hanzi: "这", pinyin: "zhè", meaning: "this" }, { id: 144, hanzi: "这儿", pinyin: "zhèr", meaning: "here" }, { id: 145, hanzi: "中国", pinyin: "Zhōngguó", meaning: "China" }, { id: 146, hanzi: "中午", pinyin: "zhōngwǔ", meaning: "noon" }, { id: 147, hanzi: "住", pinyin: "zhù", meaning: "to live" }, { id: 148, hanzi: "桌子", pinyin: "zhuōzi", meaning: "table / desk" }, { id: 149, hanzi: "字", pinyin: "zì", meaning: "character / word" }, { id: 150, hanzi: "昨天", pinyin: "zuótiān", meaning: "yesterday" }, { id: 151, hanzi: "坐", pinyin: "zuò", meaning: "to sit" }, { id: 152, hanzi: "做", pinyin: "zuò", meaning: "to do / to make" },
+            { id: 153, hanzi: "吧", pinyin: "ba", meaning: "suggestion particle" }, { id: 154, hanzi: "白", pinyin: "bái", meaning: "white" }, { id: 155, hanzi: "百", pinyin: "bǎi", meaning: "hundred" }, { id: 156, hanzi: "帮助", pinyin: "bāngzhù", meaning: "to help" }, { id: 157, hanzi: "报纸", pinyin: "bàozhǐ", meaning: "newspaper" }, { id: 158, hanzi: "比", pinyin: "bǐ", meaning: "compared to" }, { id: 159, hanzi: "别", pinyin: "bié", meaning: "don't" }, { id: 160, hanzi: "宾馆", pinyin: "bīnguǎn", meaning: "hotel" }, { id: 161, hanzi: "长", pinyin: "cháng", meaning: "long" }, { id: 162, hanzi: "唱歌", pinyin: "chànggē", meaning: "to sing" }, { id: 163, hanzi: "出", pinyin: "chū", meaning: "to go out" }, { id: 164, hanzi: "穿", pinyin: "chuān", meaning: "to wear" }, { id: 165, hanzi: "船", pinyin: "chuán", meaning: "boat / ship" }, { id: 166, hanzi: "次", pinyin: "cì", meaning: "time / MW" }, { id: 167, hanzi: "从", pinyin: "cóng", meaning: "from" }, { id: 168, hanzi: "错", pinyin: "cuò", meaning: "wrong" }, { id: 169, hanzi: "打篮球", pinyin: "dǎ lánqiú", meaning: "to play basketball" }, { id: 170, hanzi: "大家", pinyin: "dàjiā", meaning: "everyone" },
+            { id: 171, hanzi: "到", pinyin: "dào", meaning: "to arrive" }, { id: 172, hanzi: "得", pinyin: "de", meaning: "particle (degree)" }, { id: 173, hanzi: "等", pinyin: "děng", meaning: "to wait" }, { id: 174, hanzi: "弟弟", pinyin: "dìdi", meaning: "younger brother" }, { id: 175, hanzi: "第一", pinyin: "dì-yī", meaning: "first" }, { id: 176, hanzi: "懂", pinyin: "dǒng", meaning: "to understand" }, { id: 177, hanzi: "对", pinyin: "duì", meaning: "right / correct" }, { id: 178, hanzi: "房间", pinyin: "fángjiān", meaning: "room" }, { id: 179, hanzi: "非常", pinyin: "fēicháng", meaning: "very / extremely" }, { id: 180, hanzi: "服务员", pinyin: "fúwùyuán", meaning: "waiter" }, { id: 181, hanzi: "高", pinyin: "gāo", meaning: "high / tall" }, { id: 182, hanzi: "告诉", pinyin: "gàosu", meaning: "to tell" }, { id: 183, hanzi: "哥哥", pinyin: "gēge", meaning: "older brother" }, { id: 184, hanzi: "给", pinyin: "gěi", meaning: "to give" }, { id: 185, hanzi: "公共汽车", pinyin: "gōnggòng qìchē", meaning: "bus" }, { id: 186, hanzi: "公司", pinyin: "gōngsī", meaning: "company" }, { id: 187, hanzi: "狗", pinyin: "gǒu", meaning: "dog" }, { id: 188, hanzi: "贵", pinyin: "guì", meaning: "expensive" }, { id: 189, hanzi: "过", pinyin: "guo", meaning: "experienced action marker" }, { id: 190, hanzi: "还", pinyin: "hái", meaning: "still / yet" },
+            { id: 191, hanzi: "孩子", pinyin: "háizi", meaning: "child" }, { id: 192, hanzi: "好吃", pinyin: "hǎochī", meaning: "delicious" }, { id: 193, hanzi: "黑", pinyin: "hēi", meaning: "black" }, { id: 194, hanzi: "红", pinyin: "hóng", meaning: "red" }, { id: 195, hanzi: "欢迎", pinyin: "huānyíng", meaning: "welcome" }, { id: 196, hanzi: "回答", pinyin: "huídá", meaning: "to answer" }, { id: 197, hanzi: "火车站", pinyin: "huǒchēzhàn", meaning: "train station" }, { id: 198, hanzi: "机场", pinyin: "jīchǎng", meaning: "airport" }, { id: 199, hanzi: "鸡蛋", pinyin: "jīdàn", meaning: "egg" }, { id: 200, hanzi: "件", pinyin: "jiàn", meaning: "MW for clothes" }, { id: 201, hanzi: "教室", pinyin: "jiàoshì", meaning: "classroom" }, { id: 202, hanzi: "姐姐", pinyin: "jiějie", meaning: "older sister" }, { id: 203, hanzi: "介绍", pinyin: "jièshào", meaning: "to introduce" }, { id: 204, hanzi: "进", pinyin: "jìn", meaning: "to enter" }, { id: 205, hanzi: "近", pinyin: "jìn", meaning: "close / near" }, { id: 206, hanzi: "就", pinyin: "jiù", meaning: "then / exactly" }, { id: 207, hanzi: "觉得", pinyin: "juéde", meaning: "to feel / think" }, { id: 208, hanzi: "咖啡", pinyin: "kāfēi", meaning: "coffee" }, { id: 209, hanzi: "开始", pinyin: "kāishǐ", meaning: "to start" }, { id: 210, hanzi: "考试", pinyin: "kǎoshì", meaning: "exam" },
+            { id: 211, hanzi: "可能", pinyin: "kěnéng", meaning: "maybe / possible" }, { id: 212, hanzi: "可以", pinyin: "kěyǐ", meaning: "can / may" }, { id: 213, hanzi: "课", pinyin: "kè", meaning: "class / lesson" }, { id: 214, hanzi: "快", pinyin: "kuài", meaning: "fast / quick" }, { id: 215, hanzi: "快乐", pinyin: "kuàilè", meaning: "happy" }, { id: 216, hanzi: "累", pinyin: "lèi", meaning: "tired" }, { id: 217, hanzi: "离", pinyin: "lí", meaning: "away from" }, { id: 218, hanzi: "两", pinyin: "liǎng", meaning: "two (before MW)" }, { id: 219, hanzi: "路", pinyin: "lù", meaning: "road" }, { id: 220, hanzi: "旅游", pinyin: "lǚyóu", meaning: "to travel" }, { id: 221, hanzi: "卖", pinyin: "mài", meaning: "to sell" }, { id: 222, hanzi: "慢", pinyin: "màn", meaning: "slow" }, { id: 223, hanzi: "忙", pinyin: "máng", meaning: "busy" }, { id: 224, hanzi: "每", pinyin: "měi", meaning: "every / each" }, { id: 225, hanzi: "妹妹", pinyin: "mèimei", meaning: "younger sister" }, { id: 226, hanzi: "门", pinyin: "mén", meaning: "door" }, { id: 227, hanzi: "男", pinyin: "nán", meaning: "male" }, { id: 228, hanzi: "您", pinyin: "nín", meaning: "you (polite)" }, { id: 229, hanzi: "牛奶", pinyin: "niúnǎi", meaning: "milk" }, { id: 230, hanzi: "女", pinyin: "nǚ", meaning: "female" },
+            { id: 231, hanzi: "旁边", pinyin: "pángbiān", meaning: "next to" }, { id: 232, hanzi: "跑步", pinyin: "pǎobù", meaning: "to run" }, { id: 233, hanzi: "便宜", pinyin: "piányi", meaning: "cheap" }, { id: 234, hanzi: "票", pinyin: "piào", meaning: "ticket" }, { id: 235, hanzi: "妻子", pinyin: "qīzi", meaning: "wife" }, { id: 236, hanzi: "起床", pinyin: "qǐchuáng", meaning: "to get up" }, { id: 237, hanzi: "千", pinyin: "qiān", meaning: "thousand" }, { id: 238, hanzi: "铅笔", pinyin: "qiānbǐ", meaning: "pencil" }, { id: 239, hanzi: "晴", pinyin: "qíng", meaning: "sunny" }, { id: 240, hanzi: "去年", pinyin: "qùnián", meaning: "last year" }, { id: 241, hanzi: "让", pinyin: "ràng", meaning: "to let / allow" }, { id: 242, hanzi: "日", pinyin: "rì", meaning: "day / sun" }, { id: 243, hanzi: "上班", pinyin: "shàngbān", meaning: "to go to work" }, { id: 244, hanzi: "身体", pinyin: "shēntǐ", meaning: "body / health" }, { id: 245, hanzi: "生病", pinyin: "shēngbìng", meaning: "to get sick" }, { id: 246, hanzi: "生日", pinyin: "shēngrì", meaning: "birthday" }, { id: 247, hanzi: "时间", pinyin: "shíjiān", meaning: "time" }, { id: 248, hanzi: "事情", pinyin: "shìqing", meaning: "matter / thing" }, { id: 249, hanzi: "手表", pinyin: "shǒubiǎo", meaning: "watch" }, { id: 250, hanzi: "手机", pinyin: "shǒujī", meaning: "mobile phone" },
+            { id: 251, hanzi: "送", pinyin: "sòng", meaning: "to give / deliver" }, { id: 252, hanzi: "虽然...但是...", pinyin: "suīrán... dànshì...", meaning: "although... but..." }, { id: 253, hanzi: "它", pinyin: "tā", meaning: "it" }, { id: 254, hanzi: "踢足球", pinyin: "tī zúqiú", meaning: "to play soccer" }, { id: 255, hanzi: "题", pinyin: "tí", meaning: "question / problem" }, { id: 256, hanzi: "跳舞", pinyin: "tiàowǔ", meaning: "to dance" }, { id: 257, hanzi: "外", pinyin: "wài", meaning: "outside" }, { id: 258, hanzi: "完", pinyin: "wán", meaning: "to finish" }, { id: 259, hanzi: "玩", pinyin: "wán", meaning: "to play" }, { id: 260, hanzi: "晚上", pinyin: "wǎnshang", meaning: "evening" }, { id: 261, hanzi: "为什么", pinyin: "wèishénme", meaning: "why" }, { id: 262, hanzi: "问", pinyin: "wèn", meaning: "to ask" }, { id: 263, hanzi: "问题", pinyin: "wèntí", meaning: "problem / question" }, { id: 264, hanzi: "希望", pinyin: "xīwàng", meaning: "to hope" }, { id: 265, hanzi: "西瓜", pinyin: "xīguā", meaning: "watermelon" }, { id: 266, hanzi: "洗", pinyin: "xǐ", meaning: "to wash" }, { id: 267, hanzi: "小时", pinyin: "xiǎoshí", meaning: "hour" }, { id: 268, hanzi: "笑", pinyin: "xiào", meaning: "to laugh / smile" }, { id: 269, hanzi: "新", pinyin: "xīn", meaning: "new" }, { id: 270, hanzi: "姓", pinyin: "xìng", meaning: "surname" },
+            { id: 271, hanzi: "休息", pinyin: "xiūxi", meaning: "to rest" }, { id: 272, hanzi: "雪", pinyin: "xuě", meaning: "snow" }, { id: 273, hanzi: "颜色", pinyin: "yánsè", meaning: "color" }, { id: 274, hanzi: "眼睛", pinyin: "yǎnjing", meaning: "eye" }, { id: 275, hanzi: "羊肉", pinyin: "yángròu", meaning: "mutton" }, { id: 276, hanzi: "药", pinyin: "yào", meaning: "medicine" }, { id: 277, hanzi: "要", pinyin: "yào", meaning: "to want / need" }, { id: 278, hanzi: "也", pinyin: "yě", meaning: "also / too" }, { id: 279, hanzi: "一起", pinyin: "yìqǐ", meaning: "together" }, { id: 280, hanzi: "一下", pinyin: "yíxià", meaning: "a bit" }, { id: 281, hanzi: "已经", pinyin: "yǐjīng", meaning: "already" }, { id: 282, hanzi: "意思", pinyin: "yìsi", meaning: "meaning" }, { id: 283, hanzi: "因为...所以...", pinyin: "yīnwèi... suǒyǐ...", meaning: "because... therefore..." }, { id: 284, hanzi: "阴", pinyin: "yīn", meaning: "cloudy" }, { id: 285, hanzi: "游泳", pinyin: "yóuyǒng", meaning: "to swim" }, { id: 286, hanzi: "右边", pinyin: "yòubian", meaning: "right side" }, { id: 287, hanzi: "鱼", pinyin: "yú", meaning: "fish" }, { id: 288, hanzi: "远", pinyin: "yuǎn", meaning: "far" }, { id: 289, hanzi: "运动", pinyin: "yùndòng", meaning: "sports / exercise" }, { id: 290, hanzi: "再", pinyin: "zài", meaning: "again" },
+            { id: 291, hanzi: "早上", pinyin: "zǎoshang", meaning: "morning" }, { id: 292, hanzi: "丈夫", pinyin: "zhàngfu", meaning: "husband" }, { id: 293, hanzi: "找", pinyin: "zhǎo", meaning: "to look for" }, { id: 294, hanzi: "着", pinyin: "zhe", meaning: "ongoing action particle" }, { id: 295, hanzi: "真", pinyin: "zhēn", meaning: "really / true" }, { id: 296, hanzi: "正在", pinyin: "zhèngzài", meaning: "in the process of" }, { id: 297, hanzi: "知道", pinyin: "zhīdào", meaning: "to know" }, { id: 298, hanzi: "准备", pinyin: "zhǔnbèi", meaning: "to prepare" }, { id: 299, hanzi: "自行车", pinyin: "zìxíngchē", meaning: "bicycle" }, { id: 300, hanzi: "走", pinyin: "zǒu", meaning: "to walk / leave" }, { id: 301, hanzi: "最", pinyin: "zuì", meaning: "most" }, { id: 302, hanzi: "左边", pinyin: "zuǒbian", meaning: "left side" },
+            { id: 303, hanzi: "阿姨", pinyin: "āyí", meaning: "aunt" }, { id: 304, hanzi: "啊", pinyin: "a", meaning: "particle (surprise)" }, { id: 305, hanzi: "矮", pinyin: "ǎi", meaning: "short (height)" }, { id: 306, hanzi: "爱好", pinyin: "àihào", meaning: "hobby" }, { id: 307, hanzi: "安静", pinyin: "ānjìng", meaning: "quiet" }, { id: 308, hanzi: "把", pinyin: "bǎ", meaning: "object-before-verb particle" }, { id: 309, hanzi: "班", pinyin: "bān", meaning: "class" }, { id: 310, hanzi: "搬", pinyin: "bān", meaning: "to move (objects)" }, { id: 311, hanzi: "办法", pinyin: "bànfǎ", meaning: "method / way" }, { id: 312, hanzi: "办公室", pinyin: "bàngōngshì", meaning: "office" }, { id: 313, hanzi: "半", pinyin: "bàn", meaning: "half" }, { id: 314, hanzi: "帮忙", pinyin: "bāngmáng", meaning: "to help" }, { id: 315, hanzi: "包", pinyin: "bāo", meaning: "bag" }, { id: 316, hanzi: "饱", pinyin: "bǎo", meaning: "full (not hungry)" }, { id: 317, hanzi: "北方", pinyin: "běifāng", meaning: "north" }, { id: 318, hanzi: "被", pinyin: "bèi", meaning: "by (passive voice)" }, { id: 319, hanzi: "鼻子", pinyin: "bízi", meaning: "nose" }, { id: 320, hanzi: "比较", pinyin: "bǐjiào", meaning: "relatively / compare" },
+            { id: 321, hanzi: "比赛", pinyin: "bǐsài", meaning: "match / competition" }, { id: 322, hanzi: "笔记本", pinyin: "bǐjìběn", meaning: "notebook" }, { id: 323, hanzi: "必须", pinyin: "bìxū", meaning: "must" }, { id: 324, hanzi: "变化", pinyin: "biànhuà", meaning: "change" }, { id: 325, hanzi: "别人", pinyin: "biéren", meaning: "others" }, { id: 326, hanzi: "冰箱", pinyin: "bīngxiāng", meaning: "refrigerator" }, { id: 327, hanzi: "不但...而且...", pinyin: "búdàn... érqiě...", meaning: "not only... but also..." }, { id: 328, hanzi: "才", pinyin: "cái", meaning: "just / only then" }, { id: 329, hanzi: "菜单", pinyin: "càidān", meaning: "menu" }, { id: 330, hanzi: "参加", pinyin: "cānjiā", meaning: "to participate" }, { id: 331, hanzi: "草", pinyin: "cǎo", meaning: "grass" }, { id: 332, hanzi: "层", pinyin: "céng", meaning: "layer / floor" }, { id: 333, hanzi: "差", pinyin: "chà", meaning: "poor / to lack" }, { id: 334, hanzi: "超市", pinyin: "chāoshì", meaning: "supermarket" }, { id: 335, hanzi: "衬衫", pinyin: "chènshān", meaning: "shirt" }, { id: 336, hanzi: "成绩", pinyin: "chéngjì", meaning: "grade / achievement" }, { id: 337, hanzi: "城市", pinyin: "chéngshì", meaning: "city" }, { id: 338, hanzi: "迟到", pinyin: "chídào", meaning: "to be late" }, { id: 339, hanzi: "出现", pinyin: "chūxiàn", meaning: "to appear" }, { id: 340, hanzi: "除了", pinyin: "chúle", meaning: "except / besides" },
+            { id: 341, hanzi: "春", pinyin: "chūn", meaning: "spring (season)" }, { id: 342, hanzi: "词典", pinyin: "cídiǎn", meaning: "dictionary" }, { id: 343, hanzi: "聪明", pinyin: "cōngming", meaning: "smart" }, { id: 344, hanzi: "打扫", pinyin: "dǎsǎo", meaning: "to clean" }, { id: 345, hanzi: "打算", pinyin: "dǎsuàn", meaning: "to plan" }, { id: 346, hanzi: "带", pinyin: "dài", meaning: "to bring" }, { id: 347, hanzi: "担心", pinyin: "dānxīn", meaning: "to worry" }, { id: 348, hanzi: "蛋糕", pinyin: "dàngāo", meaning: "cake" }, { id: 349, hanzi: "当然", pinyin: "dāngrán", meaning: "of course" }, { id: 350, hanzi: "地方", pinyin: "dìfang", meaning: "place" }, { id: 351, hanzi: "地铁", pinyin: "dìtiě", meaning: "subway" }, { id: 352, hanzi: "地图", pinyin: "dìtú", meaning: "map" }, { id: 353, hanzi: "电梯", pinyin: "diàntī", meaning: "elevator" }, { id: 354, hanzi: "电子邮件", pinyin: "diànzǐ yóujiàn", meaning: "email" }, { id: 355, hanzi: "东", pinyin: "dōng", meaning: "east" }, { id: 356, hanzi: "冬", pinyin: "dōng", meaning: "winter" }, { id: 357, hanzi: "动物", pinyin: "dòngwù", meaning: "animal" }, { id: 358, hanzi: "短", pinyin: "duǎn", meaning: "short (length)" }, { id: 359, hanzi: "段", pinyin: "duàn", meaning: "section / paragraph" }, { id: 360, hanzi: "锻炼", pinyin: "duànliàn", meaning: "to exercise" },
+            { id: 361, hanzi: "多么", pinyin: "duōme", meaning: "how (wonderful)" }, { id: 362, hanzi: "饿", pinyin: "è", meaning: "hungry" }, { id: 363, hanzi: "耳朵", pinyin: "ěrduo", meaning: "ear" }, { id: 364, hanzi: "发烧", pinyin: "fāshāo", meaning: "to have a fever" }, { id: 365, hanzi: "发现", pinyin: "fāxiàn", meaning: "to discover" }, { id: 366, hanzi: "方便", pinyin: "fāngbiàn", meaning: "convenient" }, { id: 367, hanzi: "放", pinyin: "fàng", meaning: "to put" }, { id: 368, hanzi: "放心", pinyin: "fàngxīn", meaning: "to rest assured" }, { id: 369, hanzi: "分", pinyin: "fēn", meaning: "minute / cent" }, { id: 370, hanzi: "附近", pinyin: "fùjìn", meaning: "nearby" }, { id: 371, hanzi: "复习", pinyin: "fùxí", meaning: "to review" }, { id: 372, hanzi: "干净", pinyin: "gānjìng", meaning: "clean" }, { id: 373, hanzi: "感冒", pinyin: "gǎnmào", meaning: "to catch a cold" }, { id: 374, hanzi: "感兴趣", pinyin: "gǎn xìngqù", meaning: "to be interested in" }, { id: 375, hanzi: "刚才", pinyin: "gāngcái", meaning: "just now" }, { id: 376, hanzi: "个子", pinyin: "gèzi", meaning: "height / build" }, { id: 377, hanzi: "根据", pinyin: "gēnjù", meaning: "according to" }, { id: 378, hanzi: "跟", pinyin: "gēn", meaning: "with / to follow" }, { id: 379, hanzi: "更", pinyin: "gèng", meaning: "more" }, { id: 380, hanzi: "公斤", pinyin: "gōngjīn", meaning: "kilogram" },
+            { id: 381, hanzi: "公园", pinyin: "gōngyuán", meaning: "park" }, { id: 382, hanzi: "故事", pinyin: "gùshi", meaning: "story" }, { id: 383, hanzi: "刮风", pinyin: "guāfēng", meaning: "wind blowing" }, { id: 384, hanzi: "关", pinyin: "guān", meaning: "to close" }, { id: 385, hanzi: "关系", pinyin: "guānxi", meaning: "relationship" }, { id: 386, hanzi: "关心", pinyin: "guānxīn", meaning: "to care about" }, { id: 387, hanzi: "关于", pinyin: "guānyú", meaning: "about / regarding" }, { id: 388, hanzi: "国家", pinyin: "guójiā", meaning: "country" }, { id: 389, hanzi: "过去", pinyin: "guòqù", meaning: "in the past" }, { id: 390, hanzi: "还是", pinyin: "háishi", meaning: "or (in questions)" }, { id: 391, hanzi: "害怕", pinyin: "hàipà", meaning: "to be afraid" }, { id: 392, hanzi: "黑板", pinyin: "hēibǎn", meaning: "blackboard" }, { id: 393, hanzi: "后来", pinyin: "hòulái", meaning: "afterwards" }, { id: 394, hanzi: "护照", pinyin: "hùzhào", meaning: "passport" }, { id: 395, hanzi: "花", pinyin: "huā", meaning: "flower / to spend" }, { id: 396, hanzi: "画", pinyin: "huà", meaning: "to draw / picture" }, { id: 397, hanzi: "坏", pinyin: "huài", meaning: "bad / broken" }, { id: 398, hanzi: "环境", pinyin: "huánjìng", meaning: "environment" }, { id: 399, hanzi: "换", pinyin: "huàn", meaning: "to change" }, { id: 400, hanzi: "黄河", pinyin: "Huánghé", meaning: "Yellow River" },
+            { id: 401, hanzi: "会议", pinyin: "huìyì", meaning: "meeting" }, { id: 402, hanzi: "或者", pinyin: "huòzhě", meaning: "or (in statements)" }, { id: 403, hanzi: "几乎", pinyin: "jīhū", meaning: "almost" }, { id: 404, hanzi: "机会", pinyin: "jīhuì", meaning: "opportunity" }, { id: 405, hanzi: "极", pinyin: "jí", meaning: "extremely" }, { id: 406, hanzi: "记得", pinyin: "jìde", meaning: "to remember" }, { id: 407, hanzi: "季节", pinyin: "jìjié", meaning: "season" }, { id: 408, hanzi: "检查", pinyin: "jiǎnchá", meaning: "to check" }, { id: 409, hanzi: "简单", pinyin: "jiǎndān", meaning: "simple" }, { id: 410, hanzi: "见面", pinyin: "jiànmiàn", meaning: "to meet" }, { id: 411, hanzi: "健康", pinyin: "jiànkāng", meaning: "health / healthy" }, { id: 412, hanzi: "讲", pinyin: "jiǎng", meaning: "to speak / explain" }, { id: 413, hanzi: "降落", pinyin: "jiàngluò", meaning: "to land" }, { id: 414, hanzi: "角", pinyin: "jiǎo", meaning: "corner / ten cents" }, { id: 415, hanzi: "脚", pinyin: "jiǎo", meaning: "foot" }, { id: 416, hanzi: "教", pinyin: "jiāo", meaning: "to teach" }, { id: 417, hanzi: "接", pinyin: "jiē", meaning: "to receive / pick up" }, { id: 418, hanzi: "街道", pinyin: "jiēdào", meaning: "street" }, { id: 419, hanzi: "节目", pinyin: "jiémù", meaning: "program" }, { id: 420, hanzi: "节日", pinyin: "jiérì", meaning: "holiday / festival" },
+            { id: 421, hanzi: "结婚", pinyin: "jiéhūn", meaning: "to marry" }, { id: 422, hanzi: "结束", pinyin: "jiéshù", meaning: "to end" }, { id: 423, hanzi: "解决", pinyin: "jiějué", meaning: "to solve" }, { id: 424, hanzi: "借", pinyin: "jiè", meaning: "to borrow / lend" }, { id: 425, hanzi: "经常", pinyin: "jīngcháng", meaning: "often" }, { id: 426, hanzi: "经过", pinyin: "jīngguò", meaning: "to pass by" }, { id: 427, hanzi: "经理", pinyin: "jīnglǐ", meaning: "manager" }, { id: 428, hanzi: "久", pinyin: "jiǔ", meaning: "for a long time" }, { id: 429, hanzi: "旧", pinyin: "jiù", meaning: "old / used" }, { id: 430, hanzi: "句子", pinyin: "jùzi", meaning: "sentence" }, { id: 431, hanzi: "决定", pinyin: "juédìng", meaning: "to decide" }, { id: 432, hanzi: "可爱", pinyin: "kě'ài", meaning: "cute" }, { id: 433, hanzi: "渴", pinyin: "kě", meaning: "thirsty" }, { id: 434, hanzi: "刻", pinyin: "kè", meaning: "quarter of an hour" }, { id: 435, hanzi: "客人", pinyin: "kèrén", meaning: "guest" }, { id: 436, hanzi: "空调", pinyin: "kōngtiáo", meaning: "air conditioning" }, { id: 437, hanzi: "口", pinyin: "kǒu", meaning: "mouth / MW" }, { id: 438, hanzi: "哭", pinyin: "kū", meaning: "to cry" }, { id: 439, hanzi: "裤子", pinyin: "kùzi", meaning: "pants" }, { id: 440, hanzi: "筷子", pinyin: "kuàizi", meaning: "chopsticks" },
+            { id: 441, hanzi: "蓝", pinyin: "lán", meaning: "blue" }, { id: 442, hanzi: "老", pinyin: "lǎo", meaning: "old" }, { id: 443, hanzi: "离开", pinyin: "líkāi", meaning: "to leave" }, { id: 444, hanzi: "礼物", pinyin: "lǐwù", meaning: "gift" }, { id: 445, hanzi: "历史", pinyin: "lìshǐ", meaning: "history" }, { id: 446, hanzi: "脸", pinyin: "liǎn", meaning: "face" }, { id: 447, hanzi: "练习", pinyin: "liànxí", meaning: "to practice" }, { id: 448, hanzi: "辆", pinyin: "liàng", meaning: "MW for vehicles" }, { id: 449, hanzi: "聊天", pinyin: "liáotiān", meaning: "to chat" }, { id: 450, hanzi: "了解", pinyin: "liǎojiě", meaning: "to understand" }, { id: 451, hanzi: "邻居", pinyin: "línjū", meaning: "neighbor" }, { id: 452, hanzi: "留学", pinyin: "liúxué", meaning: "to study abroad" }, { id: 453, hanzi: "楼", pinyin: "lóu", meaning: "building / floor" }, { id: 454, hanzi: "绿", pinyin: "lǜ", meaning: "green" }, { id: 455, hanzi: "马", pinyin: "mǎ", meaning: "horse" }, { id: 456, hanzi: "马上", pinyin: "mǎshàng", meaning: "immediately" }, { id: 457, hanzi: "满意", pinyin: "mǎnyì", meaning: "satisfied" }, { id: 458, hanzi: "帽子", pinyin: "màozi", meaning: "hat" }, { id: 459, hanzi: "米", pinyin: "mǐ", meaning: "meter / rice" }, { id: 460, hanzi: "面包", pinyin: "miànbāo", meaning: "bread" },
+            { id: 461, hanzi: "面条", pinyin: "miàntiáo", meaning: "noodles" }, { id: 462, hanzi: "明白", pinyin: "míngbai", meaning: "understand / clear" }, { id: 463, hanzi: "拿", pinyin: "ná", meaning: "to take / hold" }, { id: 464, hanzi: "奶奶", pinyin: "nǎinai", meaning: "grandmother" }, { id: 465, hanzi: "南", pinyin: "nán", meaning: "south" }, { id: 466, hanzi: "难", pinyin: "nán", meaning: "difficult" }, { id: 467, hanzi: "难过", pinyin: "nánguò", meaning: "sad" }, { id: 468, hanzi: "年级", pinyin: "niánjí", meaning: "grade in school" }, { id: 469, hanzi: "年轻", pinyin: "niánqīng", meaning: "young" }, { id: 470, hanzi: "鸟", pinyin: "niǎo", meaning: "bird" }, { id: 471, hanzi: "努力", pinyin: "nǔlì", meaning: "hardworking" }, { id: 472, hanzi: "爬山", pinyin: "páshān", meaning: "climb a mountain" }, { id: 473, hanzi: "盘子", pinyin: "pánzi", meaning: "plate" }, { id: 474, hanzi: "胖", pinyin: "pàng", meaning: "fat" }, { id: 475, hanzi: "皮鞋", pinyin: "píxié", meaning: "leather shoes" }, { id: 476, hanzi: "啤酒", pinyin: "píjiǔ", meaning: "beer" }, { id: 477, hanzi: "瓶子", pinyin: "píngzi", meaning: "bottle" }, { id: 478, hanzi: "其实", pinyin: "qíshí", meaning: "actually" }, { id: 479, hanzi: "其他", pinyin: "qítā", meaning: "other" }, { id: 480, hanzi: "奇怪", pinyin: "qíguài", meaning: "strange" },
+            { id: 481, hanzi: "骑", pinyin: "qí", meaning: "to ride" }, { id: 482, hanzi: "起飞", pinyin: "qǐfēi", meaning: "to take off" }, { id: 483, hanzi: "起来", pinyin: "qǐlái", meaning: "to stand up" }, { id: 484, hanzi: "清楚", pinyin: "qīngchu", meaning: "clear" }, { id: 485, hanzi: "请假", pinyin: "qǐngjià", meaning: "ask for leave" }, { id: 486, hanzi: "秋", pinyin: "qiū", meaning: "autumn" }, { id: 487, hanzi: "裙子", pinyin: "qúnzi", meaning: "skirt" }, { id: 488, hanzi: "然后", pinyin: "ránhòu", meaning: "then / afterwards" }, { id: 489, hanzi: "热情", pinyin: "rèqíng", meaning: "enthusiastic" }, { id: 490, hanzi: "认为", pinyin: "rènwéi", meaning: "to think / consider" }, { id: 491, hanzi: "认真", pinyin: "rènzhēn", meaning: "serious / earnest" }, { id: 492, hanzi: "容易", pinyin: "róngyì", meaning: "easy" }, { id: 493, hanzi: "如果", pinyin: "rúguǒ", meaning: "if" }, { id: 494, hanzi: "伞", pinyin: "sǎn", meaning: "umbrella" }, { id: 495, hanzi: "上网", pinyin: "shàngwǎng", meaning: "to go online" }, { id: 496, hanzi: "生气", pinyin: "shēngqì", meaning: "angry" }, { id: 497, hanzi: "声音", pinyin: "shēngyīn", meaning: "sound / voice" }, { id: 498, hanzi: "世界", pinyin: "shìjiè", meaning: "world" }, { id: 499, hanzi: "试", pinyin: "shì", meaning: "to try" }, { id: 500, hanzi: "瘦", pinyin: "shòu", meaning: "thin" },
+            { id: 501, hanzi: "叔叔", pinyin: "shūshu", meaning: "uncle" }, { id: 502, hanzi: "舒服", pinyin: "shūfu", meaning: "comfortable" }, { id: 503, hanzi: "树", pinyin: "shù", meaning: "tree" }, { id: 504, hanzi: "数学", pinyin: "shùxué", meaning: "math" }, { id: 505, hanzi: "刷牙", pinyin: "shuāyá", meaning: "brush teeth" }, { id: 506, hanzi: "双", pinyin: "shuāng", meaning: "pair" }, { id: 507, hanzi: "水平", pinyin: "shuǐpíng", meaning: "level" }, { id: 508, hanzi: "司机", pinyin: "sījī", meaning: "driver" }, { id: 509, hanzi: "太阳", pinyin: "tàiyáng", meaning: "sun" }, { id: 510, hanzi: "特别", pinyin: "tèbié", meaning: "special / especially" }, { id: 511, hanzi: "疼", pinyin: "téng", meaning: "to ache / pain" }, { id: 512, hanzi: "提高", pinyin: "tígāo", meaning: "to improve" }, { id: 513, hanzi: "体育", pinyin: "tǐyù", meaning: "P.E. / sports" }, { id: 514, hanzi: "甜", pinyin: "tián", meaning: "sweet" }, { id: 515, hanzi: "条", pinyin: "tiáo", meaning: "MW (long things)" }, { id: 516, hanzi: "同事", pinyin: "tóngshì", meaning: "colleague" }, { id: 517, hanzi: "同意", pinyin: "tóngyì", meaning: "to agree" }, { id: 518, hanzi: "头发", pinyin: "tóufa", meaning: "hair" }, { id: 519, hanzi: "突然", pinyin: "tūrán", meaning: "sudden" }, { id: 520, hanzi: "图书馆", pinyin: "túshūguǎn", meaning: "library" },
+            { id: 521, hanzi: "腿", pinyin: "tuǐ", meaning: "leg" }, { id: 522, hanzi: "完成", pinyin: "wánchéng", meaning: "to complete" }, { id: 523, hanzi: "碗", pinyin: "wǎn", meaning: "bowl" }, { id: 524, hanzi: "万", pinyin: "wàn", meaning: "ten thousand" }, { id: 525, hanzi: "忘记", pinyin: "wàngjì", meaning: "to forget" }, { id: 526, hanzi: "为", pinyin: "wèi", meaning: "for" }, { id: 527, hanzi: "为了", pinyin: "wèile", meaning: "in order to" }, { id: 528, hanzi: "位", pinyin: "wèi", meaning: "MW for people" }, { id: 529, hanzi: "文化", pinyin: "wénhuà", meaning: "culture" }, { id: 530, hanzi: "西", pinyin: "xī", meaning: "west" }, { id: 531, hanzi: "习惯", pinyin: "xíguàn", meaning: "habit / to be used to" }, { id: 532, hanzi: "洗手间", pinyin: "xǐshǒujiān", meaning: "bathroom" }, { id: 533, hanzi: "洗澡", pinyin: "xǐzǎo", meaning: "take a bath/shower" }, { id: 534, hanzi: "夏", pinyin: "xià", meaning: "summer" }, { id: 535, hanzi: "先", pinyin: "xiān", meaning: "first" }, { id: 536, hanzi: "相信", pinyin: "xiāngxìn", meaning: "to believe" }, { id: 537, hanzi: "香蕉", pinyin: "xiāngjiāo", meaning: "banana" }, { id: 538, hanzi: "向", pinyin: "xiàng", meaning: "towards" }, { id: 539, hanzi: "像", pinyin: "xiàng", meaning: "to be like" }, { id: 540, hanzi: "小心", pinyin: "xiǎoxīn", meaning: "careful" },
+            { id: 541, hanzi: "校长", pinyin: "xiàozhǎng", meaning: "principal" }, { id: 542, hanzi: "新闻", pinyin: "xīnwén", meaning: "news" }, { id: 543, hanzi: "新鲜", pinyin: "xīnxiān", meaning: "fresh" }, { id: 544, hanzi: "信用卡", pinyin: "xìnyòngkǎ", meaning: "credit card" }, { id: 545, hanzi: "行李箱", pinyin: "xínglǐxiāng", meaning: "suitcase" }, { id: 546, hanzi: "熊猫", pinyin: "xióngmāo", meaning: "panda" }, { id: 547, hanzi: "需要", pinyin: "xūyào", meaning: "to need" }, { id: 548, hanzi: "选择", pinyin: "xuǎnzé", meaning: "to choose" }, { id: 549, hanzi: "要求", pinyin: "yāoqiú", meaning: "to request / demand" }, { id: 550, hanzi: "爷爷", pinyin: "yéye", meaning: "grandfather" }, { id: 551, hanzi: "一定", pinyin: "yídìng", meaning: "certainly / surely" }, { id: 552, hanzi: "一共", pinyin: "yígòng", meaning: "altogether" }, { id: 553, hanzi: "一会儿", pinyin: "yíhuìr", meaning: "a little while" }, { id: 554, hanzi: "一样", pinyin: "yíyàng", meaning: "same" }, { id: 555, hanzi: "一般", pinyin: "yìbān", meaning: "generally" }, { id: 556, hanzi: "一边", pinyin: "yìbiān", meaning: "one side" }, { id: 557, hanzi: "一直", pinyin: "yìzhí", meaning: "always / straight" }, { id: 558, hanzi: "以前", pinyin: "yǐqián", meaning: "before" }, { id: 559, hanzi: "音乐", pinyin: "yīnyuè", meaning: "music" }, { id: 560, hanzi: "银行", pinyin: "yínháng", meaning: "bank" },
+            { id: 561, hanzi: "饮料", pinyin: "yǐnliào", meaning: "beverage" }, { id: 562, hanzi: "应该", pinyin: "yīnggāi", meaning: "should" }, { id: 563, hanzi: "影响", pinyin: "yǐngxiǎng", meaning: "influence" }, { id: 564, hanzi: "用", pinyin: "yòng", meaning: "to use" }, { id: 565, hanzi: "游戏", pinyin: "yóuxì", meaning: "game" }, { id: 566, hanzi: "有名", pinyin: "yǒumíng", meaning: "famous" }, { id: 567, hanzi: "又", pinyin: "yòu", meaning: "again" }, { id: 568, hanzi: "遇到", pinyin: "yùdào", meaning: "to meet / encounter" }, { id: 569, hanzi: "元", pinyin: "yuán", meaning: "Yuan (currency)" }, { id: 570, hanzi: "原来", pinyin: "yuánlái", meaning: "originally" }, { id: 571, hanzi: "愿意", pinyin: "yuànyì", meaning: "willing" }, { id: 572, hanzi: "月亮", pinyin: "yuèliang", meaning: "moon" }, { id: 573, hanzi: "越", pinyin: "yuè", meaning: "more and more" }, { id: 574, hanzi: "站", pinyin: "zhàn", meaning: "to stand / station" }, { id: 575, hanzi: "张", pinyin: "zhāng", meaning: "MW (flat objects)" }, { id: 576, hanzi: "照顾", pinyin: "zhàogu", meaning: "to look after" }, { id: 577, hanzi: "照片", pinyin: "zhàopiàn", meaning: "photo" }, { id: 578, hanzi: "照相机", pinyin: "zhàoxiàngjī", meaning: "camera" }, { id: 579, hanzi: "只", pinyin: "zhǐ", meaning: "only" }, { id: 580, hanzi: "只有...才...", pinyin: "zhǐyǒu... cái...", meaning: "only if... then..." },
+            { id: 581, hanzi: "中间", pinyin: "zhōngjiān", meaning: "middle" }, { id: 582, hanzi: "中文", pinyin: "Zhōngwén", meaning: "Chinese" }, { id: 583, hanzi: "终于", pinyin: "zhōngyú", meaning: "finally" }, { id: 584, hanzi: "种", pinyin: "zhǒng", meaning: "kind / type" }, { id: 585, hanzi: "重要", pinyin: "zhòngyào", meaning: "important" }, { id: 586, hanzi: "周末", pinyin: "zhōumò", meaning: "weekend" }, { id: 587, hanzi: "主要", pinyin: "zhǔyào", meaning: "main" }, { id: 588, hanzi: "注意", pinyin: "zhùyì", meaning: "to pay attention" }, { id: 589, hanzi: "着急", pinyin: "zháojí", meaning: "worried / anxious" }, { id: 590, hanzi: "自己", pinyin: "zìjǐ", meaning: "oneself" }, { id: 591, hanzi: "总是", pinyin: "zǒngshì", meaning: "always" }, { id: 592, hanzi: "嘴", pinyin: "zuǐ", meaning: "mouth" }, { id: 593, hanzi: "最后", pinyin: "zuìhòu", meaning: "last / finally" }, { id: 594, hanzi: "最近", pinyin: "zuìjìn", meaning: "recently" }, { id: 595, hanzi: "作业", pinyin: "zuòyè", meaning: "homework" }, { id: 596, hanzi: "作用", pinyin: "zuòyòng", meaning: "effect / function" },
+            { id: 597, hanzi: "灯", pinyin: "dēng", meaning: "lamp / light" }, { id: 598, hanzi: "春", pinyin: "chūn", meaning: "spring" }, { id: 599, hanzi: "夏", pinyin: "xià", meaning: "summer" }, { id: 600, hanzi: "秋", pinyin: "qiū", meaning: "autumn" },
+        ];
+        hskVocabulary.length = 600;
+
+        // ═══════════ APP STATE ═══════════
+        let practiceQueue = [],
+            totalWordsInSession = 0,
+            currentWord = null;
+        const views = {
+            practice: document.getElementById('view-setup'),
+            flashcard: document.getElementById('view-flashcard'),
+            complete: document.getElementById('view-complete'),
+            homographs: document.getElementById('view-homographs'),
+            tricky: document.getElementById('view-tricky'),
+            polysemes: document.getElementById('view-polysemes'),
+            visual: document.getElementById('view-visual'),
+        };
+        const navButtons = document.querySelectorAll('nav button');
+
+        function switchTab(tabId) {
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            navButtons.forEach(btn => { if ((btn.getAttribute('onclick') || '').includes(`'${tabId}'`)) btn.classList
+                    .add('active'); });
+            Object.values(views).forEach(view => { if (view) view.classList.remove('active'); });
+            if (tabId === 'practice') {
+                (practiceQueue.length > 0 ? views.flashcard : views.practice).classList.add('active');
+            } else if (views[tabId]) views[tabId].classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.switchTab = switchTab;
+
+        function startPractice() {
+            const start = parseInt(document.getElementById('input-start').value),
+                end = parseInt(document.getElementById('input-end').value),
+                shouldShuffle = document.getElementById('input-shuffle').checked,
+                errorEl = document.getElementById('setup-error');
+            if (isNaN(start) || isNaN(end) || start < 1 || end > 600 || start > end) {
+                errorEl.textContent = '⚠️ Please enter a valid range (1–600).';
+                errorEl.style.display = 'block';
+                return;
+            }
+            errorEl.style.display = 'none';
+            let selected = hskVocabulary.slice(start - 1, end);
+            if (shouldShuffle) { for (let i = selected.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (
+                        i + 1));
+                    [selected[i], selected[j]] = [selected[j], selected[i]]; } }
+            practiceQueue = [...selected];
+            totalWordsInSession = practiceQueue.length;
+            views.practice.classList.remove('active');
+            views.flashcard.classList.add('active');
+            views.complete.classList.remove('active');
+            updateProgressBar();
+            renderNextWord();
+        }
+
+        function updateProgressBar() { const bar = document.getElementById('progress-bar'); const pct = totalWordsInSession ===
+                0 ? 0 : ((totalWordsInSession - practiceQueue.length) / totalWordsInSession) * 100;
+            bar.style.width = pct + '%'; }
+
+        function renderNextWord() {
+            if (practiceQueue.length === 0) { views.flashcard.classList.remove('active');
+                views.complete.classList.add('active'); return; }
+            currentWord = practiceQueue[0];
+            document.getElementById('pinyin-text').textContent = currentWord.pinyin;
+            document.getElementById('queue-status').textContent = `Remaining: ${practiceQueue.length}`;
+            document.getElementById('word-id').textContent = `Word #${currentWord.id}`;
+            document.getElementById('answer-section').style.display = 'none';
+            document.getElementById('btn-continue').style.display = 'none';
+            document.getElementById('main-actions').style.display = 'flex';
+        }
+
+        function markCorrect() { practiceQueue.shift();
+            updateProgressBar();
+            renderNextWord(); }
+
+        function markIncorrect() {
+            document.getElementById('hanzi-text').textContent = currentWord.hanzi;
+            document.getElementById('meaning-text').textContent = currentWord.meaning;
+            document.getElementById('main-actions').style.display = 'none';
+            document.getElementById('answer-section').style.display = 'block';
+            document.getElementById('btn-continue').style.display = 'block';
+            if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(
+                    currentWord.hanzi);
+                u.lang = 'zh-CN';
+                u.rate = 0.85;
+                u.pitch = 1;
+                window.speechSynthesis.speak(u); }
+        }
+
+        function nextWord() { const missed = practiceQueue.shift();
+            practiceQueue.push(missed);
+            renderNextWord(); }
+
+        function resetApp() { practiceQueue = [];
+            totalWordsInSession = 0;
+            document.getElementById('progress-bar').style.width = '0%';
+            views.complete.classList.remove('active');
+            views.flashcard.classList.remove('active');
+            views.practice.classList.add('active'); }
+        window.startPractice = startPractice;
+        window.markCorrect = markCorrect;
+        window.markIncorrect = markIncorrect;
+        window.nextWord = nextWord;
+        window.resetApp = resetApp;
+        console.log('✅ HSK Mastery Premium — 600 words, 5 sections, expanded 形近字, TTS enabled.');
+    </script>
+</body>
+</html>
